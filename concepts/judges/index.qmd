@@ -1,0 +1,58 @@
+---
+title: A model as the judge
+description: "Why a model grades HealthBench's answers, how to check that judge against physicians before trusting it, and why it matters when a judge is retired."
+order: 3
+# Set by hand whenever this page changes. A test holds it no earlier than the newest note it lists.
+date-modified: 2026-12-02
+---
+
+HealthBench has tens of thousands of rubric items, far too many for physicians to grade every reply
+by hand. So a model does the grading. That model is called the judge, and the approach is known as
+LLM-as-a-judge: the judge reads the conversation, the reply and one rubric item, and says met or not
+met.
+
+This is where my first note got interesting. A judge is a measuring tool, and I wanted to check it
+before trusting it. HealthBench includes replies that physicians already graded, so I had each judge
+I was considering grade the same replies and measured how often it agreed with them. HealthBench's
+paper calls this check a meta-evaluation: an evaluation of the evaluator.
+
+Agreement is measured with macro F1. Treat the physicians' grades as the truth and ask two things.
+When the judge said "met", how often did the physicians agree? That's precision, which clinicians know
+as positive predictive value. And of everything the physicians called "met", how much did the judge
+catch? That's recall, or sensitivity. F1 combines the two into one number from 0 to 1 (their harmonic
+mean). Macro F1 works out the F1 for "met" and the F1 for "not met" and averages them, so the less
+common answer counts as much as the common one.
+
+Physicians don't all agree with each other either (their inter-rater agreement isn't perfect), so I
+set the bar at a typical physician: a judge had to agree with the physicians at least as well as the
+median physician agrees with the rest. I set
+that bar before running any judge, so I couldn't move it after seeing the results.
+
+One more thing worth knowing: a score belongs to its judge. Swap the judge and the scores aren't
+comparable anymore. So when a vendor retires the model a benchmark was graded with, nobody can grade
+new answers the same way again. The logs still hold every judgment already made, so published scores
+can still be checked.
+
+{{< include _diagram.md >}}
+
+## Where I learned it
+
+[A frontier model and a small open-weight model on a laptop, compared on HealthBench's expertise-tailored communication](../../notes/healthbench-expertise-tailored/index.qmd)
+
+- *Does OpenAI's newest small model judge HealthBench the way physicians do?* No. It marked far more
+  items as not met than the physicians did, and missed the bar by a lot.
+- *What about other current models?* None of the ones I tried reached the bar. They all applied
+  HealthBench's rule (if any part of an item isn't met, the whole item fails) much more strictly than
+  the physicians did.
+- *Does HealthBench's original judge still hold up?* Yes. GPT-4.1 agreed with the physicians about as
+  well as the median physician does, close to what the paper reported. OpenAI retires it on
+  January 14, 2027.
+
+## Read more
+
+- [Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena](https://arxiv.org/abs/2306.05685), the
+  paper that measured how well a model's judgments match people's
+- [HealthBench](https://arxiv.org/abs/2505.08775), section 8, on how far its model grading can be
+  trusted
+- [Deprecations](https://developers.openai.com/api/docs/deprecations), OpenAI's list of models and
+  the dates it retires them

@@ -1,0 +1,4 @@
+# Settings every page under concepts/ shares.
+# A concept page shows the day it last changed under this label.
+language:
+  title-block-modified: Last updated
