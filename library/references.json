@@ -8244,8 +8244,8 @@
       "checked": "2026-12-02",
       "found": "search 2026-12-02",
       "drafted-by": "claude-opus-5-5",
-      "review-note": "Borderline: Participants took the role of caregivers of a fictitious close relative and asked about that relative's CT report, and generative AI answers were evaluated against these caregiver-style questions. A reviewer should confirm that role-played relatives count as caregiver framing, and whether the relative is an adult (likely, given the chest CT). Participants role-played caregivers and may not be real ones; the error rates and number of test questions were missing from the text, and evidence could also read as mixed methods. The v2 lists ACM IUI 2025 workshop proceedings, so peer_reviewed may need to be true.",
-      "draft": true
+      "approved": "2026-12-02",
+      "approved-summary": "sha256:b2fe59c714347bac5daff9922373a6161a2dc2f3bdae3e792485faa0691d7816"
     }
   },
   {
