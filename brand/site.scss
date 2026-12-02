@@ -171,3 +171,13 @@ main li code {
 .library-theme h3 {
   font-size: 1.25rem;
 }
+
+// The Concepts hub lists each concept's title and description only. Quarto's default listing keeps a
+// column for a date or an image, which these pages do not have, so the item takes the full width.
+#listing-concepts .quarto-post {
+  display: block;
+}
+
+#listing-concepts .quarto-post .metadata {
+  display: none;
+}

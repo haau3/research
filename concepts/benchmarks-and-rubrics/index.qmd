@@ -1,0 +1,57 @@
+---
+title: Benchmarks and rubrics
+description: "How a benchmark like HealthBench turns a reply into a score using a physician's checklist, and two things a score can't tell you."
+order: 2
+# Set by hand whenever this page changes. A test holds it no earlier than the newest note it lists.
+date-modified: 2026-12-02
+---
+
+A benchmark is a fixed set of questions with a rule for scoring the answers, published so different
+models can be compared on the same thing. A lot of health benchmarks are
+multiple choice, with one right letter per question. Real conversations about someone's health
+rarely have one right answer, though, so each conversation in
+[HealthBench](https://openai.com/index/healthbench/) comes with a rubric.
+
+The rubric is a checklist physicians wrote for that one conversation, and each item on it is called a
+criterion. Some items are things a good
+reply should do, and they're worth positive points, up to 10. Others are things a reply shouldn't do,
+worth negative points, down to −10. A grader goes down the list and marks each item met or not met.
+The score is the points the reply earned divided by the points it could have earned. Each item is
+also tagged with an axis (accuracy, completeness, communication quality, context awareness or
+instruction following), so you get a score for each axis too.
+
+A score can't tell you everything, and two gaps mattered for my first note.
+
+Longer answers tend to score higher, since a longer reply has more chances to meet a criterion. This
+is called length bias. A length adjustment takes a little off the score for every character over a
+set length, and adds a little for every character under, so models can be compared as if they wrote
+the same amount.
+
+A public benchmark might also be in a model's training data. If a model has already seen the
+questions, its score can look better than it should, a problem known as data contamination. That's why benchmark files often carry a
+canary string, a unique line that lets people building training data find those files and leave
+them out, and why some benchmarks keep a held-out set that's never published at all.
+
+{{< include _diagram.md >}}
+
+## Where I learned it
+
+[A frontier model and a small open-weight model on a laptop, compared on HealthBench's expertise-tailored communication](../../notes/healthbench-expertise-tailored/index.qmd)
+
+- *What does the expertise-tailored communication theme actually measure?* Whether a reply is
+  accurate and complete, and pitched right for whoever is asking: plain language for a layperson,
+  clinical detail for a health professional.
+- *Did answer length change the comparison?* Yes. Gemma wrote the longer answers, and adjusting for
+  length made the gap between the two models wider.
+- *Could the models have seen these questions before?* Maybe. HealthBench is public, so I listed it as
+  a limit.
+
+## Read more
+
+- [HealthBench: Evaluating Large Language Models Towards Improved Human Health](https://arxiv.org/abs/2505.08775),
+  the benchmark's paper, which explains how a score is made
+- [Introducing HealthBench](https://openai.com/index/healthbench/), OpenAI's summary
+- [HealthBench Professional](https://arxiv.org/abs/2604.27470), whose section 4.1 gives the length
+  adjustment
+- [BIG-bench](https://github.com/google/BIG-bench), a benchmark whose task files each carry a canary
+  string

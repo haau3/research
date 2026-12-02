@@ -1,0 +1,26 @@
+---
+title: Concepts
+description: "Concepts from my notes, from how an evaluation is put together to how sure a score is, each on its own page and linked to the notes where I learned it."
+# Each concept is a page in its own folder, listed here in the order of its `order` field.
+listing:
+  id: concepts
+  contents: "*/index.qmd"
+  sort: "order"
+  type: default
+  fields: [title, description]
+  sort-ui: false
+  filter-ui: false
+---
+
+haau3 Research is about moving research on caregiving forward, especially where AI comes in. It's
+also about figuring out how to do AI research well, and I'm learning a lot of that as I go.
+
+Each small experiment I publish as a note teaches me something. Sometimes it's a tool, like Inspect.
+Sometimes it's a method, like checking whether a model can grade answers the way physicians do. Each
+concept gets one page here, with the notes where I picked it up and the questions they answered. I'm
+sharing them in case they're useful to others working on the same things.
+
+## Every concept
+
+::: {#concepts}
+:::

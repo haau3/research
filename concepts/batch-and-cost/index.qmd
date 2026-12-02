@@ -1,0 +1,50 @@
+---
+title: Batch APIs, the cache and what a run costs
+description: "How batch APIs halve the price of a big run and make it slower, what Inspect's cache saves, and how a run's cost is worked out from its log."
+order: 5
+# Set by hand whenever this page changes. A test holds it no earlier than the newest note it lists.
+date-modified: 2026-12-02
+---
+
+A benchmark run calls a model thousands of times, and with a judge grading every rubric item, it adds
+up. Two things kept my first note affordable: batch APIs and Inspect's cache.
+
+Anthropic and OpenAI both have a Batch API. You send a big pile of requests at once, and they come
+back within a day, usually within an hour, at half the normal price. Inspect can send a run's calls
+this way and bundles them into batches for you.
+
+The catch is time. When one step depends on another, you wait for a whole batch at each step. In
+HealthBench the model has to answer before the judge can grade the answer, so there are at least two
+waits, which I think of as rounds. A round can take an hour or more, so batching is cheap and slow.
+Running the answers and the grading as two separate runs meant the model on my laptop never sat
+waiting on the judge's batches.
+
+Inspect's cache keeps each reply on your computer. If the exact same call comes up again (same model,
+same input, same settings), Inspect hands back the saved reply without calling the API, and the log
+marks it as read from the cache (a cache hit). When I had to stop and restart a run, the answers it had already
+finished weren't paid for twice.
+
+The cost comes straight from the log. Models read and write text in tokens, small chunks of a word
+or so, and vendors charge per token, with output tokens usually costing more than input. Every call in
+the log records its tokens, so the cost is the tokens times the vendor's price per token. Prices change, so each note keeps the prices it used and
+the day I read them. A cached answer counts once, and a model on a laptop costs nothing in API fees.
+
+{{< include _diagram.md >}}
+
+## Where I learned it
+
+[A frontier model and a small open-weight model on a laptop, compared on HealthBench's expertise-tailored communication](../../notes/healthbench-expertise-tailored/index.qmd)
+
+- *How do I make a big run affordable?* Use the vendors' Batch APIs at half price, and count each
+  answer and judgment once, including the ones reused from the cache after a restart.
+- *Why didn't the judge's calls use the Batch API at first?* A setting given to the run only reaches
+  the model being tested. The judge uses the Batch API only when you create it as its own model with
+  that setting.
+
+## Read more
+
+- [Batch mode](https://inspect.aisi.org.uk/models-batch.html) and
+  [caching](https://inspect.aisi.org.uk/caching.html), in Inspect's documentation
+- [Batch processing](https://platform.claude.com/docs/en/build-with-claude/batch-processing), in
+  Anthropic's documentation
+- [Batch API](https://developers.openai.com/api/docs/guides/batch), in OpenAI's documentation

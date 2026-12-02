@@ -1,0 +1,46 @@
+---
+title: Error bars
+description: "How sure a benchmark score is: the standard error, the 95% interval, and why two models are compared question by question."
+order: 4
+# Set by hand whenever this page changes. A test holds it no earlier than the newest note it lists.
+date-modified: 2026-12-02
+---
+
+A benchmark score is an average over whichever questions happened to be in the benchmark. Pick a
+different set of similar questions and you'd get a slightly different average. Error bars are how you
+say how much different.
+
+The standard error is the usual way to put a number on it. Take how much the scores vary from one
+question to the next (their standard deviation) and divide by √n, the square root of the number of
+questions. More questions means a smaller standard error. The 95% confidence interval runs from 1.96
+standard errors below the score to 1.96 above. If you reran the whole thing on fresh questions many
+times, 95 out of 100 intervals built this way would contain the true average.
+
+Comparing two models is where it gets useful. If both models answered the same questions, you compare
+them question by question: subtract one model's score from the other's on each question, then average
+those differences. These are called paired differences, and the approach is a paired analysis. Some questions are just
+harder than others for every model, and pairing takes that out, so you get a tighter interval on the
+gap. Statisticians call this variance reduction. If that interval
+doesn't include zero, the gap probably isn't just luck in which questions got picked.
+
+Worth remembering: the standard error only covers which questions were chosen. It doesn't cover a
+model answering differently if you asked again, or the judge making mistakes.
+
+{{< include _diagram.md >}}
+
+## Where I learned it
+
+[A frontier model and a small open-weight model on a laptop, compared on HealthBench's expertise-tailored communication](../../notes/healthbench-expertise-tailored/index.qmd)
+
+- *Is the gap between the two models bigger than chance?* Yes. Compared conversation by conversation,
+  the gap is many times its standard error, and its interval sits well away from zero.
+- *Can I compare the laypeople's conversations with the health professionals' the same way?* No.
+  They're different conversations, so there's nothing to pair. The note describes the difference
+  between them and doesn't claim either model tailors its answers.
+
+## Read more
+
+- [Adding Error Bars to Evals](https://arxiv.org/abs/2411.00640), Evan Miller's paper on standard
+  errors, paired differences and how many questions an evaluation needs
+- [Scorers](https://inspect.aisi.org.uk/scorers.html), in Inspect's documentation, where each scorer
+  reports a mean and its standard error

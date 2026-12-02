@@ -5,7 +5,8 @@ title: About haau3 Research
 ## What it is
 
 haau3 Research publishes open research on caregiving, with and without AI. It is also where we
-learn the craft of evaluating AI in public, one small experiment at a time. haau3 Research is part
+learn the craft of evaluating AI in public, one small experiment at a time; [Concepts](concepts/index.qmd)
+explains what each experiment taught us. haau3 Research is part
 of [haau3](https://haau3.com).
 
 ## What it is not

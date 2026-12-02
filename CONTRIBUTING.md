@@ -68,6 +68,15 @@ release, such as a log over 50 MB, stays on GitHub only. Zenodo also reads `CITA
 a release it cannot load, such as one listing two licences, so `tests/test_citation.py` loads it
 the same way.
 
+A note reports its experiment and nothing else. What it taught goes in Concepts: one page per
+concept, each a folder under `concepts/` with its page (`index.qmd`) and its diagram (`_diagram.md`),
+listed on the Concepts page in the order of each page's `order`. A note's pull request adds the note
+under "Where I learned it" on each concept page it used, with the questions it answered there in
+words and no numbers, sets that page's `date-modified`, and adds a new concept folder when the note
+brings a new concept. A concept's address never changes once it is published. `tests/test_concepts.py`
+fails a build in which a note is on no concept page, a concept page links a note that does not
+exist, or a page's date is older than the newest note it lists.
+
 Experiments run with [Inspect](https://inspect.aisi.org.uk/). What runs them is installed on its own,
 because the build never needs it:
 

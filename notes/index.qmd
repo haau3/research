@@ -11,4 +11,7 @@ listing:
   filter-ui: false
 ---
 
+What the notes taught us is on [Concepts](../concepts/index.qmd): each idea explained once, with the
+notes that used it.
+
 ## Every note, newest first
