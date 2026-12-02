@@ -7,7 +7,10 @@ drafting scripts treat what they read as they say. Nothing here calls the networ
 
 from __future__ import annotations
 
+import contextlib
 import copy
+import datetime as dt
+import io
 import json
 import re
 import shutil
@@ -15,6 +18,8 @@ import subprocess
 import sys
 import tempfile
 import unittest
+import urllib.error
+import urllib.parse
 from pathlib import Path
 from types import SimpleNamespace
 from unittest import mock
@@ -76,6 +81,67 @@ def draft_entry(**changes) -> dict:
 
 def problems(entry: dict) -> list[str]:
     return library.entry_problems(entry, THEMES, VALIDATOR)
+
+
+def datacite_record(number: str = "2612.00001", **changes) -> dict:
+    """A made-up record, shaped as DataCite gives an arXiv paper's (read 2026-12-02): HTML escapes in
+    the abstract, two versions' dates, a person and an organisation, and a published version."""
+    record = {
+        "doi": f"10.48550/arxiv.{number}",
+        "identifiers": [{"identifier": number, "identifierType": "arXiv"}],
+        "titles": [{"title": "Chatbots and carers: a test record"}],
+        "creators": [
+            {"name": "Rivera, Ana", "givenName": "Ana", "familyName": "Rivera", "nameType": "Personal"},
+            {"name": "A Study Group", "nameType": "Organizational"},
+        ],
+        "descriptions": [
+            {"description": "Carers asked a chatbot &amp; scored\n its answers (&gt;0.9).", "descriptionType": "Abstract"},
+            {"description": "12 pages, 3 figures", "descriptionType": "Other"},
+        ],
+        "dates": [
+            {"date": "2026-03-20T14:58:10Z", "dateType": "Submitted", "dateInformation": "v2"},
+            {"date": "2025-06-18T01:16:09Z", "dateType": "Submitted", "dateInformation": "v1"},
+            {"date": "2025-06-19T00:12:02Z", "dateType": "Updated", "dateInformation": "v1"},
+            {"date": "2025-06", "dateType": "Available", "dateInformation": "v1"},
+        ],
+        "registered": "2025-06-19T01:35:18.000Z",
+        "relatedIdentifiers": [{"relationType": "IsVersionOf", "relatedIdentifier": "10.1234/journal.1", "relatedIdentifierType": "DOI"}],
+    }
+    record.update(changes)
+    return record
+
+
+def answered(payload: dict) -> bytes:
+    return json.dumps(payload).encode()
+
+
+def refused(url: str, code: int = 403, page: bytes = b"") -> urllib.error.HTTPError:
+    return urllib.error.HTTPError(url, code, "refused", None, io.BytesIO(page))
+
+
+def library_in(test: unittest.TestCase, references: list | None = None) -> Path:
+    """The Library's files in a folder of the test's own, so nothing touches the real ones."""
+    folder = Path(tempfile.mkdtemp())
+    test.addCleanup(shutil.rmtree, folder)
+    library.dump(folder / "references.json", references or [])
+    for name in ("screened-out.json", "searches.json"):
+        library.dump(folder / name, [])
+    for name, path in (("REFERENCES", "references.json"), ("SCREENED_OUT", "screened-out.json"), ("SEARCHES", "searches.json"), ("CACHE", "cache")):
+        patcher = mock.patch.object(library, name, folder / path)
+        patcher.start()
+        test.addCleanup(patcher.stop)
+    return folder
+
+
+def arxiv_entry(number: str = "2612.00001") -> dict:
+    """An approved entry for an arXiv preprint."""
+    entry = approved_entry(
+        id="rivera2025chatbots", type="article", publisher="arXiv", number=number,
+        DOI=f"10.48550/arXiv.{number}", URL=f"https://arxiv.org/abs/{number}",
+    )
+    for key in ("PMID", "container-title"):
+        entry.pop(key)
+    return entry
 
 
 class TheCheck(unittest.TestCase):
@@ -416,6 +482,227 @@ class TheSearch(unittest.TestCase):
         self.assertEqual(library_search.jats_text(jats), "Methods\nBody.")
 
 
+class ARefusal(unittest.TestCase):
+    """A source that refuses a request is named in the log with its answer, and a host that answers
+    403 is not asked again in the run, as arXiv's rules for robots ask."""
+
+    def setUp(self) -> None:
+        library_search._refused.clear()
+        self.addCleanup(library_search._refused.clear)
+        for target, name in ((library_search, "wait_turn"), (library_search.time, "sleep")):
+            patcher = mock.patch.object(target, name)
+            patcher.start()
+            self.addCleanup(patcher.stop)
+
+    def fetch(self, url: str, urlopen: mock.Mock) -> tuple[bytes | Exception, str]:
+        log = io.StringIO()
+        with mock.patch.object(library_search.urllib.request, "urlopen", urlopen), contextlib.redirect_stderr(log):
+            try:
+                result: bytes | Exception = library_search.fetch(url)
+            except urllib.error.HTTPError as error:
+                error.close()
+                result = error
+        return result, log.getvalue()
+
+    def test_a_403_is_logged_with_its_status_and_the_start_of_its_answer(self) -> None:
+        page = (
+            b"<html><head><style>p { color: red }</style><script>track()</script></head><body>"
+            b"<h1>Access Denied</h1><p>Accesses from your site have triggered our automatic robot "
+            b"detection system. Your address: 192.0.2.10</p></body></html>"
+        )
+        url = "https://source.example.org/api/query?search=x"
+        result, log = self.fetch(url, mock.Mock(side_effect=refused(url, 403, page)))
+        self.assertIsInstance(result, urllib.error.HTTPError)
+        self.assertIn("source.example.org answered HTTP 403 for /api/query: Access Denied Accesses from your site", log)
+        self.assertIn("192.0.2.10", log)
+        self.assertNotIn("track()", log)
+        self.assertNotIn("color: red", log)
+
+    def test_a_200_logs_nothing(self) -> None:
+        answer = mock.MagicMock()
+        answer.__enter__.return_value.read.return_value = b"ok"
+        result, log = self.fetch("https://source.example.org/api/query", mock.Mock(return_value=answer))
+        self.assertEqual((result, log), (b"ok", ""))
+
+    def test_a_host_that_answered_403_is_not_asked_again(self) -> None:
+        urlopen = mock.Mock(side_effect=refused("https://source.example.org/html/1", 403))
+        self.fetch("https://source.example.org/html/1", urlopen)
+        result, log = self.fetch("https://source.example.org/pdf/1", urlopen)
+        self.assertEqual(urlopen.call_count, 1)
+        self.assertEqual(result.code, 403)
+        self.assertIn("source.example.org: not asked for /pdf/1, because it answered 403 earlier in this run", log)
+
+    def test_the_control_a_404_does_not_stop_the_next_request(self) -> None:
+        urlopen = mock.Mock(side_effect=refused("https://source.example.org/html/1", 404))
+        self.fetch("https://source.example.org/html/1", urlopen)
+        self.fetch("https://source.example.org/pdf/1", urlopen)
+        self.assertEqual(urlopen.call_count, 2)
+
+    def test_a_full_text_arxiv_refuses_is_drafted_from_the_abstract_and_says_why(self) -> None:
+        folder = Path(tempfile.mkdtemp())
+        self.addCleanup(shutil.rmtree, folder)
+        candidate = {"key": "arxiv:2612.00001", "csl": {"publisher": "arXiv", "number": "2612.00001"}}
+        urlopen = mock.Mock(side_effect=refused("https://arxiv.org/html/2612.00001", 403))
+        with mock.patch.object(library_search.urllib.request, "urlopen", urlopen), contextlib.redirect_stderr(io.StringIO()):
+            read = library_search.full_text(candidate, folder)
+        self.assertEqual(read, ("abstract", None, "arXiv refused the full text (HTTP 403)"))
+        # The PDF was not asked for after the 403.
+        self.assertEqual(urlopen.call_count, 1)
+
+    def test_the_control_a_full_text_read_gives_no_reason(self) -> None:
+        folder = Path(tempfile.mkdtemp())
+        self.addCleanup(shutil.rmtree, folder)
+        answer = mock.MagicMock()
+        answer.__enter__.return_value.read.return_value = ("<p>" + "words of a paper " * 300 + "</p>").encode()
+        candidate = {"key": "arxiv:2612.00001", "csl": {"publisher": "arXiv", "number": "2612.00001"}}
+        with mock.patch.object(library_search.urllib.request, "urlopen", mock.Mock(return_value=answer)):
+            read, path, why = library_search.full_text(candidate, folder)
+        self.assertEqual((read, why), ("full", ""))
+        self.assertTrue(path.exists())
+
+
+class ArXivThroughDataCite(unittest.TestCase):
+    """arXiv's papers are found, re-checked and seeded from DataCite's records, and arXiv's API is
+    never asked."""
+
+    def test_a_datacite_record_becomes_the_paper_a_candidate_is_made_from(self) -> None:
+        paper = library_search.arxiv_paper(datacite_record())
+        self.assertEqual(paper, {
+            "number": "2612.00001",
+            "title": "Chatbots and carers: a test record",
+            "abstract": "Carers asked a chatbot & scored its answers (>0.9).",
+            # The first version's submission, not the second's.
+            "published": "2025-06-18",
+            "authors": [{"family": "Rivera", "given": "Ana"}, {"literal": "A Study Group"}],
+            "journal_doi": "10.1234/journal.1",
+        })
+        # The controls: a preprint not yet published, and a record that names its number only in its DOI.
+        self.assertIsNone(library_search.arxiv_paper(datacite_record(relatedIdentifiers=[]))["journal_doi"])
+        self.assertEqual(library_search.arxiv_paper(datacite_record(identifiers=[]))["number"], "2612.00001")
+
+    def test_the_candidate_has_every_field_an_entry_needs(self) -> None:
+        paper = library_search.arxiv_paper(datacite_record())
+        # When the DOI's CSL cannot be read, the record's own names are used.
+        with mock.patch.object(library_search, "fetch", side_effect=urllib.error.URLError("down")):
+            candidate = library_search.arxiv_candidate(paper)
+        csl = candidate["csl"]
+        self.assertEqual(candidate["key"], "arxiv:2612.00001")
+        self.assertEqual(csl["issued"], {"date-parts": [[2025, 6, 18]]})
+        self.assertEqual(csl["author"], [{"family": "Rivera", "given": "Ana"}, {"literal": "A Study Group"}])
+        self.assertEqual((csl["DOI"], csl["URL"], csl["number"]), ("10.48550/arXiv.2612.00001", "https://arxiv.org/abs/2612.00001", "2612.00001"))
+        self.assertEqual(candidate["abstract"], "Carers asked a chatbot & scored its answers (>0.9).")
+        self.assertEqual(candidate["journal_doi"], "10.1234/journal.1")
+        self.assertEqual(list(VALIDATOR.iter_errors(dict(csl, id="x"))), [])
+
+    def test_the_search_asks_for_arxivs_dois_registered_in_the_window_and_reads_every_page(self) -> None:
+        second = "https://api.datacite.org/dois?page%5Bcursor%5D=next-one"
+        pages = [
+            answered({"data": [{"attributes": datacite_record("2612.00001")}], "links": {"next": second}}),
+            answered({"data": [{"attributes": datacite_record("2612.00002")}], "links": {}}),
+        ]
+        with mock.patch.object(library_search, "fetch", side_effect=pages) as fetch:
+            papers = library_search.datacite_search("titles.title:chatbot", dt.date(2026, 11, 20), dt.date(2026, 12, 2))
+        self.assertEqual([p["number"] for p in papers], ["2612.00001", "2612.00002"])
+        first = urllib.parse.parse_qs(urllib.parse.urlsplit(fetch.call_args_list[0].args[0]).query)
+        self.assertEqual(first["prefix"], ["10.48550"])
+        self.assertEqual(first["query"], ["(titles.title:chatbot) AND registered:[2026-11-20 TO 2026-12-02]"])
+        self.assertEqual(first["page[cursor]"], ["1"])
+        self.assertEqual(fetch.call_args_list[1].args[0], second)
+        self.assertEqual(fetch.call_args_list[0].kwargs["accept"], "application/vnd.api+json")
+
+    def test_an_empty_page_ends_the_search_even_with_a_next_link(self) -> None:
+        empty = answered({"data": [], "links": {"next": "https://api.datacite.org/dois?page%5Bcursor%5D=again"}})
+        with mock.patch.object(library_search, "fetch", side_effect=[empty]) as fetch:
+            self.assertEqual(library_search.datacite_search("x", dt.date(2026, 11, 20), dt.date(2026, 12, 2)), [])
+        self.assertEqual(fetch.call_count, 1)
+
+    def test_a_search_names_arxiv_through_datacite_with_the_areas_query(self) -> None:
+        library_in(self)
+        area = {"id": "test-area", "search": {"pubmed": "carers[tiab]", "arxiv": "titles.title:carers"}}
+        paper = library_search.arxiv_paper(datacite_record())
+        with mock.patch.object(library_search, "pubmed_search", return_value=[]), \
+                mock.patch.object(library_search, "pubmed_candidates", return_value=[]), \
+                mock.patch.object(library_search, "datacite_search", return_value=[paper]) as search, \
+                mock.patch.object(library_search, "arxiv_candidate", side_effect=lambda p: {"key": f"arxiv:{p['number']}", "source": "arXiv", "csl": {"title": p["title"], "publisher": "arXiv", "number": p["number"]}}):
+            run = library_search.run_search(area, dt.date(2026, 11, 20), dt.date(2026, 12, 2))
+        search.assert_called_once_with("titles.title:carers", dt.date(2026, 11, 20), dt.date(2026, 12, 2))
+        self.assertEqual(run["databases"][1], {"name": "arXiv, through DataCite", "query": "titles.title:carers", "found": 1, "new": 1})
+
+    def test_seed_reads_an_arxiv_paper_from_datacite_and_never_arxiv(self) -> None:
+        library_in(self)
+        asked = []
+
+        def fetch(url: str, **_) -> bytes:
+            asked.append(urllib.parse.urlsplit(url).netloc)
+            if "api.datacite.org" in url:
+                return answered({"data": {"attributes": datacite_record()}})
+            raise urllib.error.URLError("no CSL in this test")
+
+        with mock.patch.object(library_search, "fetch", side_effect=fetch):
+            added = library_search.seed({"id": "test-area"}, ["arxiv:2612.00001"])
+        self.assertEqual([c["key"] for c in added], ["arxiv:2612.00001"])
+        self.assertEqual(sorted(set(asked)), ["api.datacite.org", "doi.org"])
+
+    def recheck(self, datacite) -> tuple[dict, dict]:
+        library_in(self, [arxiv_entry()])
+
+        def fetch(url: str, **_) -> bytes:
+            if "api.datacite.org" in url:
+                return datacite(url)
+            if "doi.org/api/handles" in url:
+                return answered({"responseCode": 1})
+            raise AssertionError(f"not expected: {url}")
+
+        with mock.patch.object(library_search, "fetch", side_effect=fetch):
+            result = library_search.recheck(dt.date(2026, 12, 2))
+        return result, library.load(library.REFERENCES)[0]
+
+    def test_a_recheck_datacite_refuses_still_finishes_and_says_so(self) -> None:
+        def refuses(url: str) -> bytes:
+            raise refused(url, 403)
+
+        result, entry = self.recheck(refuses)
+        self.assertEqual(result["entries"], 1)
+        self.assertEqual(result["findings"], [{
+            "finding": "DataCite could not be asked whether 1 of 1 arXiv preprints have been published (HTTP 403); they are asked again next month",
+        }])
+        self.assertEqual(entry["custom"]["checked"], "2026-12-02")
+
+    def test_the_control_a_recheck_datacite_answers_finds_the_published_version(self) -> None:
+        result, entry = self.recheck(lambda url: answered({"data": {"attributes": datacite_record()}}))
+        self.assertEqual(result["findings"], [
+            {"id": "rivera2025chatbots", "finding": "the preprint has been published since, as 10.1234/journal.1"},
+        ])
+        self.assertEqual(entry["custom"]["checked"], "2026-12-02")
+
+    def test_a_recheck_finding_with_no_entry_is_written_without_an_id(self) -> None:
+        library_in(self, [approved_entry()])
+        library.dump(library.SEARCHES, [{
+            "area": "caregiving-and-ai", "date": "2026-12-02", "window": {"from": "2026-11-20", "to": "2026-12-02"},
+            "databases": [], "recheck": {"entries": 2, "findings": [
+                {"finding": "DataCite could not be asked whether 1 of 1 arXiv preprints have been published (HTTP 403)"},
+                {"id": "rivera2026caregivers", "finding": "PubMed marks it retracted"},
+            ]},
+        }])
+        text = library.pr_body()
+        self.assertIn("\n- DataCite could not be asked whether 1 of 1 arXiv preprints", text)
+        self.assertIn("\n- `rivera2026caregivers`: PubMed marks it retracted", text)
+
+    def test_the_area_page_says_how_arxiv_is_searched(self) -> None:
+        area = {"id": "caregiving-and-ai"}
+        search = {"area": "caregiving-and-ai", "date": "2026-12-02", "window": {"from": "2026-11-20", "to": "2026-12-02"},
+                  "databases": [{"name": "arXiv, through DataCite", "query": "titles.title:carers"}]}
+        text = library.search_section(area, [search], [])
+        self.assertIn("arXiv's papers are searched in DataCite, where arXiv registers each paper's DOI.", text)
+        self.assertIn("- **arXiv, through DataCite:** `titles.title:carers`", text)
+
+    def test_the_runs_date_from_a_person_reaches_the_script_only_through_the_environment(self) -> None:
+        workflow = (ROOT / ".github" / "workflows" / "library-search.yml").read_text()
+        uses = [line.strip() for line in workflow.splitlines() if "${{ inputs." in line]
+        self.assertEqual(uses, ["SINCE: ${{ inputs.since }}"])
+        self.assertIn('${SINCE:+--since "$SINCE"}', workflow)
+
+
 class TheDrafting(unittest.TestCase):
     def test_eight_words_from_the_abstract_are_found(self) -> None:
         abstract = "Of the 487 respondents who reported being AI chatbot users, a quarter used it."
@@ -551,6 +838,54 @@ class TheDrafting(unittest.TestCase):
             first, second = library_draft.github_identity_token(env), library_draft.github_identity_token(env)
         self.assertEqual((first, second), ("jwt-1", "jwt-2"))
         self.assertEqual(asked[0], ("https://example.org/token?v=1&audience=https%3A%2F%2Fapi.anthropic.com", "Bearer run-token"))
+
+    def draft_one(self, read: tuple) -> dict:
+        """Runs the drafting script over one arXiv paper, with the model's answers made up and the
+        full text read as `read` says."""
+        folder = library_in(self)
+        cache = folder / "cache" / "caregiving-and-ai"
+        cache.mkdir(parents=True)
+        csl = {k: v for k, v in arxiv_entry().items() if k not in ("id", "custom")}
+        library.dump(cache / "candidates.json", [{
+            "key": "arxiv:2612.00001", "source": "arXiv", "csl": csl, "headings": [], "pubtypes": ["Preprint"],
+            "language": ["eng"], "retracted": False, "abstract": "Carers asked a chatbot and scored what it said.",
+        }])
+        library.dump(cache / "run.json", {
+            "area": "caregiving-and-ai", "date": "2026-12-02", "window": {"from": "2026-11-20", "to": "2026-12-02"}, "databases": [],
+        })
+        screen = {"decision": "include", "reason": "in scope", "borderline": False, "note": ""}
+        fields = {
+            "summary": "A summary in our own words.", "themes": ["caregiving-and-ai"], "evidence": "survey",
+            "studied": "carers", "sample_n": 0, "sample_of": "", "peer_reviewed": False, "review_note": "",
+        }
+
+        def create(**params):
+            text = json.dumps(screen if params["output_config"]["effort"] == "low" else fields)
+            usage = SimpleNamespace(input_tokens=10, cache_creation_input_tokens=0, cache_read_input_tokens=0, output_tokens=10)
+            return SimpleNamespace(stop_reason="end_turn", content=[SimpleNamespace(type="text", text=text)], usage=usage)
+
+        client = mock.Mock()
+        client.messages.create.side_effect = create
+        with mock.patch.object(library_draft, "make_client", return_value=client), \
+                mock.patch.object(library_search, "full_text", return_value=read), \
+                contextlib.redirect_stderr(io.StringIO()):
+            self.assertEqual(library_draft.main(["--area", "caregiving-and-ai"]), 0)
+        [entry] = library.load(library.REFERENCES)
+        return entry
+
+    def test_a_draft_whose_full_text_was_refused_says_why_it_was_read_from_the_abstract(self) -> None:
+        entry = self.draft_one(("abstract", None, "arXiv refused the full text (HTTP 403)"))
+        self.assertEqual(entry["custom"]["read"], "abstract")
+        self.assertEqual(entry["custom"]["review-note"], "arXiv refused the full text (HTTP 403), so it was drafted from the abstract.")
+        self.assertEqual(problems(entry), [])
+
+    def test_the_control_a_draft_from_the_full_text_has_no_such_note(self) -> None:
+        text = Path(tempfile.mkdtemp()) / "paper.txt"
+        self.addCleanup(shutil.rmtree, text.parent)
+        text.write_text("The paper's text.", encoding="utf-8")
+        entry = self.draft_one(("full", text, ""))
+        self.assertEqual(entry["custom"]["read"], "full")
+        self.assertNotIn("review-note", entry["custom"])
 
     def test_a_request_id_the_batch_api_accepts(self) -> None:
         for key in ("pmid:12345", "arxiv:2605.29473", "url:https://example.org/a report.pdf"):
