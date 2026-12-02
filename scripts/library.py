@@ -580,7 +580,8 @@ def search_section(area: dict[str, Any], searches: list[dict[str, Any]], listed:
     seeds = sum(1 for x in listed if x["custom"]["found"] == "seed")
     out = [
         f"**Last searched {iso_long(last['date'])}.** A search runs on the first day of each month and "
-        "looks for what PubMed and arXiv added since the one before. A model screens every paper it finds "
+        "looks for what PubMed and arXiv added since the one before. arXiv's papers are searched in "
+        "DataCite, where arXiv registers each paper's DOI. A model screens every paper it finds "
         "against the scope above and drafts an entry for each one that fits, and a person approves every "
         "entry before it is listed here. A month whose search was not published shows as a gap in the "
         "table below.\n",
@@ -847,7 +848,13 @@ def _pr_body(level: str) -> str:
         recheck = last.get("recheck", {})
         findings = recheck.get("findings", [])
         out.append(f"### Re-check of published entries ({recheck.get('entries', 0)} checked)\n")
-        out.append("\n".join(f"- `{f['id']}`: {f['finding']}" for f in findings) if findings else "Nothing changed.")
+        # A finding about one entry names it; one about the whole re-check, such as a source that could
+        # not be asked, has no id.
+        out.append(
+            "\n".join(f"- `{f['id']}`: {f['finding']}" if f.get("id") else f"- {f['finding']}" for f in findings)
+            if findings
+            else "Nothing changed."
+        )
         out.append("")
     return "\n".join(out) + "\n"
 

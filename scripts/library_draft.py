@@ -444,6 +444,8 @@ def main(argv: list[str]) -> int:
         notes = []
         if included[key]["borderline"] and included[key]["note"].strip():
             notes.append(f"Borderline: {included[key]['note'].strip()}")
+        if texts[key][2]:
+            notes.append(f"{texts[key][2]}, so it was drafted from the abstract.")
         words = repeated(fields["summary"], candidate.get("abstract", ""))
         if words:
             notes.append(f"The summary still repeats the abstract's words \"{words}\".")

@@ -105,8 +105,9 @@ an entry aside, draft or approved: `uv run python scripts/library.py drop <id> -
 `--reason "the same work as another entry"` for a paper listed twice.
 
 **The monthly search.** On the first day of each month `.github/workflows/library-search.yml`
-searches PubMed and arXiv for what each area's queries find since its last search, re-checks every
-entry (its link, a retraction, a preprint published since, new subject headings), has Claude screen
+searches PubMed, and arXiv's papers through DataCite, for what each area's queries find since its
+last search, re-checks every entry (its link, a retraction, a preprint published since, new subject
+headings), has Claude screen
 each new paper against the area's scope and draft an entry for each one in scope, and opens or
 updates one pull request listing the drafts, the papers set aside and what the re-check found. The
 same scripts run on a laptop:
@@ -119,6 +120,15 @@ uv run --no-sync --env-file=.env python scripts/library_draft.py --area caregivi
 
 A large first search of a new area adds `--batch`, which uses the Message Batches API at half the
 price and can take hours. `library_search.py seed` adds papers by DOI, PubMed id or arXiv id.
+
+arXiv's own API refuses some of GitHub's runners, so arXiv's papers are searched in DataCite, where
+arXiv registers each paper's DOI, by the date that DOI was registered: usually a day or two after
+the paper was submitted, and sometimes weeks after, when arXiv held it. PubMed is searched by the
+date a record entered it. An area's `search.arxiv` query is
+written in DataCite's query syntax, over `titles.title` and `descriptions.description`. After a query
+changes, run the search by hand from an earlier date once, so the papers the new query finds before
+the usual window are screened too: `gh workflow run library-search.yml -f since=YYYY-MM-DD`. Papers
+the Library holds or has set aside drop out.
 
 ## Accessibility
 
