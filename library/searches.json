@@ -38,5 +38,70 @@
       "output": 197524
     },
     "cost-usd": 7.2892
+  },
+  {
+    "area": "caregiving-and-ai",
+    "date": "2026-12-02",
+    "window": {
+      "from": "2023-01-01",
+      "to": "2026-12-02"
+    },
+    "databases": [
+      {
+        "name": "PubMed",
+        "query": "(\"Caregivers\"[Mesh] OR caregiver*[tiab] OR carer*[tiab] OR \"care partner*\"[tiab] OR caregiving[tiab]) AND (\"Large Language Models\"[Mesh] OR \"Generative Artificial Intelligence\"[Mesh] OR chatbot*[tiab] OR \"large language model*\"[tiab] OR LLM[tiab] OR LLMs[tiab] OR \"conversational agent*\"[tiab] OR \"conversational AI\"[tiab] OR \"conversational artificial intelligence\"[tiab] OR \"generative AI\"[tiab] OR \"generative artificial intelligence\"[tiab] OR ChatGPT[tiab] OR \"virtual assistant*\"[tiab] OR \"voice assistant*\"[tiab]) AND english[la] NOT (editorial[pt] OR comment[pt] OR letter[pt] OR news[pt])",
+        "found": 468,
+        "new": 4
+      },
+      {
+        "name": "arXiv, through DataCite",
+        "query": "(titles.title:(caregiver OR caregivers OR caregiving OR carer OR carers OR \"care partner\" OR \"care partners\") OR descriptions.description:(caregiver OR caregivers OR caregiving OR carer OR carers OR \"care partner\" OR \"care partners\")) AND (titles.title:(\"language model\" OR \"language models\" OR LLM OR LLMs OR chatbot OR chatbots OR \"conversational agent\" OR \"conversational agents\" OR \"conversational AI\" OR \"generative AI\" OR \"generative artificial intelligence\" OR GenAI OR ChatGPT OR \"voice assistant\" OR \"voice assistants\") OR descriptions.description:(\"language model\" OR \"language models\" OR LLM OR LLMs OR chatbot OR chatbots OR \"conversational agent\" OR \"conversational agents\" OR \"conversational AI\" OR \"generative AI\" OR \"generative artificial intelligence\" OR GenAI OR ChatGPT OR \"voice assistant\" OR \"voice assistants\"))",
+        "found": 112,
+        "new": 6
+      }
+    ],
+    "seeded": 0,
+    "screened": 10,
+    "screened-out": 9,
+    "drafted": 1,
+    "failed": [],
+    "recheck": {
+      "entries": 131,
+      "findings": [
+        {
+          "id": "chung2026goal",
+          "finding": "the preprint has been published since, as 10.1109/compsac65507.2025.00282"
+        },
+        {
+          "id": "goel2026rubrix",
+          "finding": "the preprint has been published since, as 10.18653/v1/2026.findings-acl.1774"
+        },
+        {
+          "id": "meng2026balancing",
+          "finding": "the preprint has been published since, as 10.1145/3797867.3829017"
+        },
+        {
+          "id": "ni2026one",
+          "finding": "the preprint has been published since, as 10.1145/3816980"
+        },
+        {
+          "id": "prezesteve2025ai",
+          "finding": "its address answers 404"
+        },
+        {
+          "id": "shi2025mapping",
+          "finding": "the preprint has been published since, as 10.1145/3803549"
+        }
+      ]
+    },
+    "model": "claude-opus-5-5",
+    "batch": false,
+    "tokens": {
+      "input": 27022,
+      "cache_write": 5631,
+      "cache_read": 24048,
+      "output": 2452
+    },
+    "cost-usd": 0.1901
   }
 ]

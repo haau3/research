@@ -3422,5 +3422,77 @@
     "reason": "the same work as another entry",
     "note": "The arXiv preprint (March 2024) of parmanto2024reliable, the same study in JMIR Formative Research (July 2024), kept as the peer-reviewed version.",
     "search": "2026-11-27"
+  },
+  {
+    "title": "Safety of Benchmark-Selected Large Language Models in Pediatric Clinical Navigation for Visual Symptoms and Attention-Deficit/Hyperactivity Disorder-Related Concerns: Multistage Evaluation Study",
+    "doi": "10.2196/105752",
+    "pmid": "43118441",
+    "reason": "not about family caregivers of adults",
+    "note": "The questions are written as parents or caregivers of children with visual symptoms or ADHD would ask them, so the caregiving is paediatric and falls outside care for an adult.",
+    "search": "2026-12-02"
+  },
+  {
+    "title": "Femuna: designing an integrated digital ecosystem for women across life domains",
+    "doi": "10.3389/fdgth.2026.1954744",
+    "pmid": "43115769",
+    "reason": "not about family caregivers of adults",
+    "note": "The app includes a Mistral 7B mental-wellness chatbot, but it is built for women in general and mentions caregiving only as one life domain. It is not clear whether that care is for adults or children, and caregivers are not the studied group; a reviewer could check the full text for any family caregivers of adults among the participants.",
+    "search": "2026-12-02"
+  },
+  {
+    "title": "Comparative benchmark of four selected large language models for generating patient education content in pediatric neurology: a prospective study",
+    "doi": "10.3389/fped.2026.1901603",
+    "pmid": "43115446",
+    "reason": "not about family caregivers of adults",
+    "note": "Pediatric neurology education content judged by clinicians; the caregivers implied are parents of children, and no caregivers were studied.",
+    "search": "2026-12-02"
+  },
+  {
+    "title": "Large Language Models for Patient Education on Malignant Bone Tumors: A Comparative Evaluation of GPT-5.6, DeepSeek-V3, and Gemini 3.1 Flash Against Expert Consensus",
+    "doi": "10.2147/JMDH.S655046",
+    "pmid": "43105639",
+    "reason": "not about family caregivers of adults",
+    "note": "The study evaluates LLM answers to patient questions about bone tumors; caregivers do not take part, and the questions are not framed as a caregiver would ask them.",
+    "search": "2026-12-02"
+  },
+  {
+    "title": "From Narratives to Numbers: Valid Inference Using Language Model Predictions from Verbal Autopsy Narratives",
+    "doi": "10.48550/arXiv.2404.02438",
+    "arxiv": "2404.02438",
+    "reason": "not about AI that converses",
+    "note": "Language models are used only as a research tool to classify cause of death from verbal autopsy narratives given by relatives, so no caregiver interacts with conversational AI.",
+    "search": "2026-12-02"
+  },
+  {
+    "title": "T2IBias: Uncovering Societal Bias Encoded in the Latent Space of Text-to-Image Generative Models",
+    "doi": "10.48550/arXiv.2511.10089",
+    "arxiv": "2511.10089",
+    "reason": "not about family caregivers of adults",
+    "note": "Studies gender and race bias in text-to-image models' depictions of professions; caregiving appears only as an occupational prompt, with no family caregivers involved and no conversational AI.",
+    "search": "2026-12-02"
+  },
+  {
+    "title": "Inclusive Kitchen Design for Older Adults: Generative AI Visualizations to Support Mild Cognitive Impairment",
+    "doi": "10.48550/arXiv.2604.13203",
+    "arxiv": "2604.13203",
+    "reason": "not about AI that converses",
+    "note": "The system is generative AI, but it is image diffusion that turns kitchen photos into redesigns and does not answer or talk with anyone. Caregivers (51.5% of 33) did judge the images. A reviewer should confirm that image-only generative AI falls outside the 'converses' requirement.",
+    "search": "2026-12-02"
+  },
+  {
+    "title": "Disentangling Statistical Preemption from Entrenchment in Language Models' Avoidance of Overgeneralization",
+    "doi": "10.48550/arXiv.2609.01794",
+    "arxiv": "2609.01794",
+    "reason": "not about family caregivers of adults",
+    "note": "A linguistics study of language models trained on child-caregiver speech to test grammar learning; it involves no family caregivers of adults and no AI supporting them.",
+    "search": "2026-12-02"
+  },
+  {
+    "title": "Co-Defining Transparency for Clinical AI: A Replicable Participatory Methodology",
+    "doi": "10.48550/arXiv.2611.28232",
+    "arxiv": "2611.28232",
+    "reason": "not about AI that converses",
+    "note": "Participatory workshops defining transparency for clinical AI in general; caregiver partners are one stakeholder group among many and no conversational AI is studied.",
+    "search": "2026-12-02"
   }
 ]
