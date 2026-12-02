@@ -35,7 +35,6 @@ from __future__ import annotations
 import argparse
 import datetime as dt
 import html
-import io
 import json
 import os
 import re
@@ -101,7 +100,7 @@ def fetch(url: str, *, data: dict[str, str] | None = None, accept: str | None = 
     host = parts.netloc
     if host in _refused:
         print(f"{host}: not asked for {parts.path}, because it answered 403 earlier in this run", file=sys.stderr)
-        raise urllib.error.HTTPError(url, 403, "refused earlier in this run", None, io.BytesIO(b""))
+        raise urllib.error.HTTPError(url, 403, "refused earlier in this run", None, None)
     body = urllib.parse.urlencode(data).encode() if data is not None else None
     headers = {"User-Agent": USER_AGENT}
     if accept:
