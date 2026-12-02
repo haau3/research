@@ -1,11 +1,12 @@
 name: Library search
 
 # On the first day of each month, and whenever it is run by hand (`gh workflow run library-search.yml`),
-# it searches PubMed and arXiv again for every area the Library holds (scripts/library_search.py),
-# re-checks every entry, has a model screen what is new and draft an entry for each paper in scope
-# (scripts/library_draft.py, under library/prompt.md), and opens or updates one pull request as
-# haau3-bot. Nothing is listed on the site until a person approves each entry and merges the pull
-# request, so a month whose search is never merged shows on the area's page as a gap.
+# it searches PubMed, and arXiv's papers through DataCite, again for every area the Library holds
+# (scripts/library_search.py), re-checks every entry, has a model screen what is new and draft an
+# entry for each paper in scope (scripts/library_draft.py, under library/prompt.md), and opens or
+# updates one pull request as haau3-bot. Nothing is listed on the site until a person approves each
+# entry and merges the pull request, so a month whose search is never merged shows on the area's page
+# as a gap.
 #
 # haau3-bot is a GitHub App, because a pull request opened with this workflow's own token runs no
 # checks until someone approves it. Its token is minted only after the search and the drafting have
@@ -22,6 +23,14 @@ on:
     - cron: "17 6 1 * *"
       timezone: "America/New_York"
   workflow_dispatch:
+    inputs:
+      # After a query changes, a run by hand can search from an earlier date once, so the papers the
+      # new query finds before the usual window are screened too:
+      # `gh workflow run library-search.yml -f since=YYYY-MM-DD`. Papers held or set aside drop out.
+      since:
+        description: "Search for papers added from this date (YYYY-MM-DD), instead of from a week before the last search"
+        required: false
+        type: string
 
 permissions:
   contents: read
@@ -76,10 +85,14 @@ jobs:
       # later step is skipped: no pull request, and a green run that says so in its summary.
       - name: Search
         id: search
+        env:
+          # Empty on a scheduled run. Read from the environment, never written into the script, and
+          # parsed by the script as a date.
+          SINCE: ${{ inputs.since }}
         run: |
           set -euo pipefail
           for file in library/areas/*.json; do
-            uv run --no-sync python scripts/library_search.py search --area "$(basename "$file" .json)"
+            uv run --no-sync python scripts/library_search.py search --area "$(basename "$file" .json)" ${SINCE:+--since "$SINCE"}
           done
 
       - name: Nothing to do today

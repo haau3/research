@@ -5,11 +5,12 @@
     uv run python scripts/library_search.py recheck
 
 `search` runs the area's two queries (library/areas/<area>.json) over the papers each database
-added between two dates: PubMed by the date a record entered it, arXiv by the date a paper was
-submitted. By default it starts a week before the area's last search, so a paper indexed late is
-not missed, and ends today. It drops every paper the Library already holds or has screened out, by
-DOI, PubMed id and arXiv id, and writes the rest to library/.cache/<area>/ for scripts/library_draft.py
-to screen. `seed` does the same for papers named by DOI, PubMed id (pmid:N) or arXiv id (arxiv:N).
+added between two dates: PubMed by the date a record entered it, and arXiv's papers, searched in
+DataCite, where arXiv registers each paper's DOI, by the date that DOI was registered. By default it
+starts a week before the area's last search, so a paper indexed late is not missed, and ends today.
+It drops every paper the Library already holds or has screened out, by DOI, PubMed id and arXiv id,
+and writes the rest to library/.cache/<area>/ for scripts/library_draft.py to screen. `seed` does the
+same for papers named by DOI, PubMed id (pmid:N) or arXiv id (arxiv:N).
 
 Each paper's bibliographic facts are CSL: NCBI's own export for a PubMed record, and the DOI's
 registration agency's for the rest (DataCite for arXiv), cut to the fields CSL's schema defines.
@@ -17,12 +18,16 @@ Abstracts and full texts go to the cache only: they are others' words, read to w
 never committed (.gitignore).
 
 `recheck` looks at every entry: its DOI still resolves, PubMed has not marked it retracted, and an
-arXiv preprint has or has not been published since. It sets `checked` to today on every entry it
-could check, and writes what changed to the cache for the pull request.
+arXiv preprint has or has not been published since, as DataCite's record of it says. It sets
+`checked` to today on every entry it could check, and writes what changed to the cache for the pull
+request. A source that cannot be asked becomes a finding there, and the run goes on.
 
-NCBI asks programs that call its E-utilities to name themselves and give a contact, so every call
-names research.haau3.com as its tool and gives the contact this repository publishes. Calls are
-spaced as NCBI (three a second) and arXiv (one every three seconds) ask.
+NCBI asks programs that call its E-utilities to name themselves and give a contact, and DataCite asks
+the same of scripts, so every request names research.haau3.com and gives the contact this repository
+publishes. Calls are spaced as each source asks: NCBI three a second, DataCite well under its 3,000
+in five minutes, and arXiv's pages one every three seconds. A source that refuses a request is named
+in the log with its answer's start, and a host that answers 403 is not asked again in the same run:
+arXiv's rules for robots treat repeated requests after a 403 as an attack.
 """
 
 from __future__ import annotations
@@ -30,6 +35,7 @@ from __future__ import annotations
 import argparse
 import datetime as dt
 import html
+import io
 import json
 import os
 import re
@@ -49,10 +55,13 @@ import library  # noqa: E402
 
 EUTILS = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/"
 CTXP = "https://api.ncbi.nlm.nih.gov/lit/ctxp/v1/pubmed/"
-ARXIV_API = "https://export.arxiv.org/api/query"
+DATACITE = "https://api.datacite.org/dois"
+# arXiv's DOI prefix: every arXiv paper's DOI is 10.48550/arXiv.<number>.
+ARXIV_PREFIX = "10.48550"
 NCBI_ID = {"tool": "research.haau3.com", "email": "hello@haau3.com"}
-USER_AGENT = "research.haau3.com/1.0 (+https://github.com/haau3/research)"
-ATOM = {"a": "http://www.w3.org/2005/Atom", "arxiv": "http://arxiv.org/schemas/atom"}
+USER_AGENT = "research.haau3.com/1.0 (+https://github.com/haau3/research; mailto:hello@haau3.com)"
+# How much of a refusal's answer the log shows: enough for arXiv's page to name its reason.
+ANSWER_SHOWN = 300
 # The CSL fields an entry keeps from a source's export. Others are dropped, the abstract above all.
 CSL_KEPT = (
     "type", "title", "author", "issued", "container-title", "container-title-short", "volume", "issue",
@@ -64,6 +73,8 @@ MIN_FULL_TEXT = 3000
 MAX_TEXT = 240_000
 
 _last_call: dict[str, float] = {}
+# The hosts that answered 403 in this run, which are not asked again.
+_refused: set[str] = set()
 
 
 def wait_turn(host: str, gap: float) -> None:
@@ -73,9 +84,24 @@ def wait_turn(host: str, gap: float) -> None:
     _last_call[host] = time.monotonic()
 
 
+def answer_start(error: urllib.error.HTTPError) -> str:
+    """The start of a refusal's answer as text: tags, scripts and styles left out."""
+    try:
+        page = (error.read() or b"")[:20_000].decode("utf-8", "replace")
+    except (OSError, ValueError, AttributeError):
+        return ""
+    page = re.sub(r"(?is)<(script|style)\b.*?</\1\s*>", " ", page)
+    return " ".join(html.unescape(re.sub(r"<[^>]+>", " ", page)).split())[:ANSWER_SHOWN]
+
+
 def fetch(url: str, *, data: dict[str, str] | None = None, accept: str | None = None, gap: float = 0.4) -> bytes:
-    """GET (or POST with data) with a few retries on a busy server. Raises on anything else."""
-    host = urllib.parse.urlsplit(url).netloc
+    """GET (or POST with data) with a few retries on a busy server. Raises on anything else, and
+    first logs what the source answered, so a refusal says why."""
+    parts = urllib.parse.urlsplit(url)
+    host = parts.netloc
+    if host in _refused:
+        print(f"{host}: not asked for {parts.path}, because it answered 403 earlier in this run", file=sys.stderr)
+        raise urllib.error.HTTPError(url, 403, "refused earlier in this run", None, io.BytesIO(b""))
     body = urllib.parse.urlencode(data).encode() if data is not None else None
     headers = {"User-Agent": USER_AGENT}
     if accept:
@@ -88,13 +114,18 @@ def fetch(url: str, *, data: dict[str, str] | None = None, accept: str | None = 
                 return response.read()
         except urllib.error.HTTPError as error:
             if error.code in (429, 500, 502, 503, 504) and attempt < 3:
+                print(f"{host} answered HTTP {error.code} for {parts.path}; asking again in {5 * (attempt + 1)} s", file=sys.stderr)
                 time.sleep(5 * (attempt + 1))
                 continue
+            print(f"{host} answered HTTP {error.code} for {parts.path}: {answer_start(error) or '(no text)'}", file=sys.stderr)
+            if error.code == 403:
+                _refused.add(host)
             raise
-        except urllib.error.URLError:
+        except urllib.error.URLError as error:
             if attempt < 3:
                 time.sleep(5 * (attempt + 1))
                 continue
+            print(f"{host} could not be reached for {parts.path}: {error.reason}", file=sys.stderr)
             raise
     raise RuntimeError("unreachable")
 
@@ -250,48 +281,72 @@ def pubmed_candidates(pmids: list[str]) -> list[dict[str, Any]]:
     return out
 
 
-# arXiv ----------------------------------------------------------------------------------------------
+# arXiv, through DataCite ----------------------------------------------------------------------------
+#
+# arXiv's own API refuses some of GitHub's runners, so arXiv's papers are read from DataCite, where
+# arXiv registers each paper's DOI with its title, authors, abstract, dates and, once the authors give
+# it, the DOI of the version a journal published.
+
+JSON_API = "application/vnd.api+json"
+# How a search's record and the area page name this database.
+ARXIV_SEARCHED = "arXiv, through DataCite"
 
 
-def arxiv_number(atom_id: str) -> str:
-    return re.sub(r"v\d+$", "", atom_id.rsplit("/abs/", 1)[-1])
+def plain(text: str | None) -> str:
+    return " ".join(html.unescape(text or "").split())
 
 
-def arxiv_entries(search_query: str | None = None, id_list: list[str] | None = None) -> list[dict[str, Any]]:
-    if id_list and len(id_list) > 100:
-        return [p for i in range(0, len(id_list), 100) for p in arxiv_entries(id_list=id_list[i : i + 100])]
-    entries, start = [], 0
-    while True:
-        params = {"start": str(start), "max_results": "100"}
-        if search_query:
-            params.update({"search_query": search_query, "sortBy": "submittedDate", "sortOrder": "ascending"})
-        if id_list:
-            params["id_list"] = ",".join(id_list)
-        root = ET.fromstring(fetch(ARXIV_API + "?" + urllib.parse.urlencode(params), gap=3.1))
-        page = root.findall("a:entry", ATOM)
-        for item in page:
-            if item.find("a:id", ATOM) is None or item.findtext("a:title", namespaces=ATOM) == "Error":
-                continue
-            entries.append(
-                {
-                    "number": arxiv_number(item.findtext("a:id", namespaces=ATOM)),
-                    "title": " ".join(item.findtext("a:title", namespaces=ATOM).split()),
-                    "abstract": " ".join(item.findtext("a:summary", namespaces=ATOM).split()),
-                    "published": item.findtext("a:published", namespaces=ATOM)[:10],
-                    "authors": [a.findtext("a:name", namespaces=ATOM) for a in item.findall("a:author", ATOM)],
-                    "journal_doi": item.findtext("arxiv:doi", namespaces=ATOM),
-                    "journal_ref": item.findtext("arxiv:journal_ref", namespaces=ATOM),
-                }
-            )
-        total = int(root.findtext("{http://a9.com/-/spec/opensearch/1.1/}totalResults") or 0)
-        start += len(page)
-        if not page or start >= total or id_list:
-            return entries
+def arxiv_paper(record: dict[str, Any]) -> dict[str, Any]:
+    """DataCite's record of an arXiv paper, as the facts arxiv_candidate takes: its number, title,
+    abstract, first submitted date, authors as CSL names, and the published version's DOI if any."""
+    number = next((i["identifier"] for i in record.get("identifiers", []) if i.get("identifierType") == "arXiv"), None)
+    number = re.sub(r"v\d+$", "", number or re.sub(r"(?i)^10\.48550/arxiv\.", "", record["doi"]))
+    submitted = sorted(d["date"] for d in record.get("dates", []) if d.get("dateType") == "Submitted" and d.get("date"))
+    authors = []
+    for creator in record.get("creators", []):
+        if creator.get("familyName"):
+            authors.append({k: v for k, v in (("family", creator["familyName"]), ("given", creator.get("givenName"))) if v})
+        elif creator.get("name"):
+            authors.append({"literal": creator["name"]})
+    journal = next(
+        (
+            r["relatedIdentifier"]
+            for r in record.get("relatedIdentifiers", [])
+            if r.get("relationType") == "IsVersionOf" and r.get("relatedIdentifierType") == "DOI"
+        ),
+        None,
+    )
+    return {
+        "number": number,
+        "title": plain((record.get("titles") or [{}])[0].get("title")),
+        "abstract": plain(next((d.get("description") for d in record.get("descriptions", []) if d.get("descriptionType") == "Abstract"), "")),
+        "published": (submitted[0] if submitted else record.get("registered") or "")[:10],
+        "authors": authors,
+        "journal_doi": journal,
+    }
 
 
-def split_name(name: str) -> dict[str, str]:
-    parts = name.split()
-    return {"family": parts[-1], "given": " ".join(parts[:-1])} if len(parts) > 1 else {"literal": name}
+def datacite_search(query: str, since: dt.date, until: dt.date) -> list[dict[str, Any]]:
+    """arXiv's papers that the query finds in DataCite, whose DOI was registered between two dates."""
+    params = {
+        "prefix": ARXIV_PREFIX,
+        "query": f"({query}) AND registered:[{since.isoformat()} TO {until.isoformat()}]",
+        "page[size]": "1000",
+        "page[cursor]": "1",
+    }
+    url: str | None = DATACITE + "?" + urllib.parse.urlencode(params)
+    papers = []
+    while url:
+        page = json.loads(fetch(url, accept=JSON_API, gap=0.5))
+        found = page.get("data") or []
+        papers += [arxiv_paper(item["attributes"]) for item in found]
+        url = (page.get("links") or {}).get("next") if found else None
+    return papers
+
+
+def datacite_record(number: str) -> dict[str, Any]:
+    """DataCite's record of one arXiv paper, by its number."""
+    return json.loads(fetch(f"{DATACITE}/{ARXIV_PREFIX}/arXiv.{number}", accept=JSON_API, gap=0.5))["data"]["attributes"]
 
 
 def arxiv_candidate(paper: dict[str, Any]) -> dict[str, Any]:
@@ -299,7 +354,7 @@ def arxiv_candidate(paper: dict[str, Any]) -> dict[str, Any]:
     try:
         csl = clean_csl(json.loads(fetch(f"https://doi.org/10.48550/arXiv.{number}", accept="application/vnd.citationstyles.csl+json", gap=1.0)))
     except (urllib.error.HTTPError, urllib.error.URLError, json.JSONDecodeError):
-        csl = {"author": [split_name(a) for a in paper["authors"]]}
+        csl = {"author": paper["authors"]}
     year, month, day = (int(x) for x in paper["published"].split("-"))
     csl.update(
         {
@@ -324,11 +379,6 @@ def arxiv_candidate(paper: dict[str, Any]) -> dict[str, Any]:
         "abstract": paper["abstract"],
         "journal_doi": paper["journal_doi"],
     }
-
-
-def arxiv_search(query: str, since: dt.date, until: dt.date) -> list[dict[str, Any]]:
-    window = f"submittedDate:[{since:%Y%m%d}0000 TO {until:%Y%m%d}2359]"
-    return arxiv_entries(search_query=f"({query}) AND {window}")
 
 
 # Full text ------------------------------------------------------------------------------------------
@@ -379,38 +429,49 @@ def jats_text(xml: bytes) -> str:
     return "\n".join(b for b in blocks if b)
 
 
-def full_text(candidate: dict[str, Any], folder: Path) -> tuple[str, Path | None]:
-    """Fetches an open-access paper's text into the cache. Returns ('full', path) or ('abstract', None)."""
+def full_text(candidate: dict[str, Any], folder: Path) -> tuple[str, Path | None, str]:
+    """Fetches an open-access paper's text into the cache. Returns ('full', path, '') or
+    ('abstract', None, why), where why says which source refused the full text, if one did."""
     if candidate.get("text"):
-        return "full", Path(candidate["text"])
+        return "full", Path(candidate["text"]), ""
     texts = folder / "texts"
     texts.mkdir(parents=True, exist_ok=True)
     name = re.sub(r"[^\w.-]", "-", candidate["key"])
     csl = candidate["csl"]
+    source = ""
     try:
         if csl.get("PMCID"):
+            source = "PubMed Central"
             text = jats_text(ncbi("efetch.fcgi", {"db": "pmc", "id": csl["PMCID"], "retmode": "xml"}))
             if len(text) >= MIN_FULL_TEXT:
                 path = texts / f"{name}.txt"
                 path.write_text(text[:MAX_TEXT], encoding="utf-8")
-                return "full", path
+                return "full", path, ""
         if csl.get("publisher") == "arXiv":
+            source = "arXiv"
             try:
                 text = html_text(fetch(f"https://arxiv.org/html/{csl['number']}", gap=3.1).decode("utf-8", "replace"))
             except urllib.error.HTTPError:
+                # A paper with no HTML version answers 404, and its PDF is read instead. After a 403
+                # the PDF is not asked for: fetch() refuses a host that refused this run.
                 text = ""
             if len(text) >= MIN_FULL_TEXT:
                 path = texts / f"{name}.txt"
                 path.write_text(text[:MAX_TEXT], encoding="utf-8")
-                return "full", path
+                return "full", path, ""
             pdf = fetch(f"https://arxiv.org/pdf/{csl['number']}", gap=3.1)
             if pdf.startswith(b"%PDF"):
                 path = texts / f"{name}.pdf"
                 path.write_bytes(pdf)
-                return "full", path
-    except (urllib.error.HTTPError, urllib.error.URLError, ET.ParseError):
-        pass
-    return "abstract", None
+                return "full", path, ""
+    except urllib.error.HTTPError as error:
+        refused = "refused the full text" if error.code == 403 else "did not give the full text"
+        return "abstract", None, f"{source} {refused} (HTTP {error.code})"
+    except urllib.error.URLError:
+        return "abstract", None, f"{source} could not be reached for the full text"
+    except ET.ParseError:
+        return "abstract", None, f"{source}'s full text could not be read"
+    return "abstract", None, ""
 
 
 # Search, seed and re-check --------------------------------------------------------------------------
@@ -476,7 +537,7 @@ def run_search(area: dict[str, Any], since: dt.date, until: dt.date) -> dict[str
     known = known_keys()
     pmids = pubmed_search(area["search"]["pubmed"], since, until)
     pubmed = pubmed_candidates([p for p in pmids if f"pmid:{p}" not in known])
-    papers = arxiv_search(area["search"]["arxiv"], since, until)
+    papers = datacite_search(area["search"]["arxiv"], since, until)
     arxiv = [arxiv_candidate(p) for p in papers if f"arxiv:{p['number']}" not in known]
     candidates = new_only(pubmed + arxiv, known, known_titles())
     folder = area_folder(area["id"])
@@ -486,7 +547,7 @@ def run_search(area: dict[str, Any], since: dt.date, until: dt.date) -> dict[str
         "window": {"from": since.isoformat(), "to": until.isoformat()},
         "databases": [
             {"name": "PubMed", "query": area["search"]["pubmed"], "found": len(pmids), "new": sum(c["source"] == "PubMed" for c in candidates)},
-            {"name": "arXiv", "query": area["search"]["arxiv"], "found": len(papers), "new": sum(c["source"] == "arXiv" for c in candidates)},
+            {"name": ARXIV_SEARCHED, "query": area["search"]["arxiv"], "found": len(papers), "new": sum(c["source"] == "arXiv" for c in candidates)},
         ],
     }
     library.dump(folder / "candidates.json", candidates)
@@ -503,7 +564,7 @@ def seed(area: dict[str, Any], given: list[str], manual: list[dict[str, Any]] | 
     numbers = [g.split(":", 1)[1] for g in given if g.startswith("arxiv:")]
     dois = [g for g in given if g.startswith("10.")]
     candidates = pubmed_candidates(pmids)
-    candidates += [arxiv_candidate(p) for p in (arxiv_entries(id_list=numbers) if numbers else [])]
+    candidates += [arxiv_candidate(arxiv_paper(datacite_record(n))) for n in numbers]
     for doi in dois:
         # A DOI PubMed knows is read from PubMed, for its subject headings; any other from its agency.
         found = json.loads(ncbi("esearch.fcgi", {"db": "pubmed", "term": f"{doi}[doi]", "retmode": "json"}))["esearchresult"]["idlist"]
@@ -547,8 +608,25 @@ def recheck(today: dt.date) -> dict[str, Any]:
         record = records.get(entry.get("PMID"))
         if record and record["headings"] and record["headings"] != entry["custom"]["headings"]:
             entry["custom"]["headings"] = record["headings"]
+    # Whether each arXiv preprint has been published since, from DataCite's record of it. A record that
+    # cannot be read is counted, and said in the pull request, and the rest of the re-check goes on.
     numbers = [x["number"] for x in entries if x.get("publisher") == "arXiv" and x.get("number")]
-    published = {p["number"]: p["journal_doi"] for p in arxiv_entries(id_list=numbers) if p["journal_doi"]} if numbers else {}
+    published, unasked, first_error = {}, 0, ""
+    for number in numbers:
+        try:
+            journal = arxiv_paper(datacite_record(number))["journal_doi"]
+        except urllib.error.HTTPError as error:
+            unasked, first_error = unasked + 1, first_error or f"HTTP {error.code}"
+            continue
+        except (urllib.error.URLError, ValueError, KeyError) as error:
+            unasked, first_error = unasked + 1, first_error or f"{type(error).__name__}: {getattr(error, 'reason', error)}"
+            continue
+        if journal:
+            published[number] = journal
+    if unasked:
+        findings.append(
+            {"finding": f"DataCite could not be asked whether {unasked} of {len(numbers)} arXiv preprints have been published ({first_error}); they are asked again next month"}
+        )
     for entry in entries:
         try:
             if entry.get("DOI"):
