@@ -35,9 +35,9 @@ format:
     date-format: long
     # Columns as wide as what they hold, where the Markdown tables' dashes would make them equal.
     tbl-colwidths: false
-    # A table cell's text is set ragged, never stretched to fill its width.
+    # How the PDF sets its text, the same for every note.
     include-in-header:
-      text: "#show table.cell: set par(justify: false)"
+      file: ../../brand/print.typ
 ---
 
 ::: {.content-visible when-format="typst"}
