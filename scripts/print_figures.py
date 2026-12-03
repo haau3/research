@@ -5,7 +5,7 @@ figures.py) as inline SVG that takes its colours from the page's stylesheet, so 
 dark mode. A PDF has no stylesheet, and Typst leaves inline HTML out, so the PDF shows a copy of each
 as an SVG file (`_overview.svg`, `_chart.svg` beside the note, never committed) with the light mode's
 colours written in: the chart colours from brand/light.scss, the text in the palette's ink, and the
-type in the PDF's own serif.
+type in Geist, as on the page (scripts/print_fonts.py makes the copy of it the PDF reads).
 
 The build runs it after every note's numbers (scripts/note_numbers.py) and before rendering.
 Standard library only.
@@ -19,7 +19,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 INK = "#201d1a"
-FONT = "Libertinus Serif, serif"
+FONT = "Geist, sans-serif"
 SOURCES = ("_overview.md", "_chart.md")
 
 
