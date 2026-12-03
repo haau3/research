@@ -5,6 +5,8 @@ date: 2026-11-25
 doi: 10.5281/zenodo.24573238
 author:
   - name: Brian K. Fung
+    url: https://www.briankfung.com/
+    orcid: 0000-0002-5951-3770
     affiliation: haau3
 # The link card a share of this page shows, drawn by scripts/cards.py.
 image: card.png

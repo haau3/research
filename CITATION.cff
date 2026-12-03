@@ -9,6 +9,7 @@ authors:
   - family-names: Fung
     given-names: Brian K.
     affiliation: haau3
+    orcid: "https://orcid.org/0000-0002-5951-3770"
 # One licence: Zenodo's importer reads `license` as a single value and fails a release on a list.
 # The code's MIT licence is in LICENSE and named in the message above.
 license: CC-BY-4.0

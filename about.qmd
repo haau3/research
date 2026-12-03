@@ -30,9 +30,10 @@ money:
 
 ## Who writes and checks the work
 
-Brian K. Fung, a pharmacist, writes and checks every clinical criterion an answer is scored
-against. A model may help draft questions, and each note says which model did; a model never
-writes or checks a criterion.
+[Brian K. Fung](https://www.briankfung.com/), a pharmacist, writes and checks every clinical
+criterion an answer is scored against. His ORCID iD is
+[0000-0002-5951-3770](https://orcid.org/0000-0002-5951-3770). A model may help draft questions,
+and each note says which model did; a model never writes or checks a criterion.
 
 ## How every note is made
 
