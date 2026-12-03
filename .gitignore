@@ -16,6 +16,7 @@ notes/*/smoke-logs/
 notes/*/_results.yml
 notes/*/_table-*.md
 notes/*/_chart.md
+notes/*/_*.svg
 
 # The Library's pages, built from its entries before every render (scripts/library.py build), and the
 # papers its searches fetch to be read, which are others' words and never committed

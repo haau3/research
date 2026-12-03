@@ -2,6 +2,7 @@
 title: "A frontier model and a small open-weight model on a laptop, compared on HealthBench's expertise-tailored communication"
 description: "Claude Opus 5.5 and Gemma 3 12B on health questions from laypeople and health professionals, graded on whether each reply is accurate, complete and pitched at the person asking, each score with its standard error, and the judge checked against physicians."
 date: 2026-11-25
+keywords: [HealthBench, large language models, LLM evaluation, LLM-as-a-judge, open-weight models, health communication]
 doi: 10.5281/zenodo.24573238
 author:
   - name: Brian K. Fung
@@ -20,8 +21,31 @@ citation:
   type: report
   publisher: haau3 Research
   url: https://research.haau3.com/notes/healthbench-expertise-tailored/
+  pdf-url: https://research.haau3.com/notes/healthbench-expertise-tailored/healthbench-expertise-tailored.pdf
 appendix-cite-as: false
+# The page, and a PDF of it for archives and Google Scholar, which asks an author's own site for one.
+# The PDF shows the print copies of the diagram and chart (scripts/print_figures.py).
+# Quarto would label the PDF "Typst", after the tool that makes it; How to cite links it instead.
+format-links: false
+format:
+  html: default
+  typst:
+    output-file: healthbench-expertise-tailored.pdf
+    papersize: us-letter
+    date-format: long
+    # Columns as wide as what they hold, where the Markdown tables' dashes would make them equal.
+    tbl-colwidths: false
+    # How the PDF sets its text, the same for every note.
+    include-in-header:
+      file: ../../brand/print.typ
 ---
+
+::: {.content-visible when-format="typst"}
+{{< meta description >}}
+
+Published at <https://research.haau3.com/notes/healthbench-expertise-tailored/>, with its code and run
+logs. DOI: [{{< meta doi >}}](https://doi.org/{{< meta doi >}}).
+:::
 
 ## What we asked
 
@@ -53,7 +77,13 @@ and Gemma 3 12B on a laptop with an Apple M1 Pro chip and 16 GB of memory.
   {{< meta r.trial.current_high >}}: they marked far more criteria as not met than physicians did.
   OpenAI retires GPT-4.1 on 14 January 2027.
 
+::: {.content-visible when-format="html"}
 {{< include _overview.md >}}
+:::
+
+::: {.content-visible when-format="typst"}
+![How this experiment works](_overview.svg){width="55%" fig-alt="A HealthBench conversation goes to Claude Opus 5.5, through Anthropic's API, and to Gemma 3 12B, on a laptop. GPT-4.1, the judge, checked first against physicians, checks each answer against the physicians' checklist, and each answer's score is the points it earned out of the points possible, compared conversation by conversation."}
+:::
 
 ## What we ran
 
@@ -85,7 +115,13 @@ HealthBench task from inspect_evals {{< meta r.inspect.inspect_evals >}}, on
 
 ## What we found
 
+::: {.content-visible when-format="html"}
 {{< include _chart.md >}}
+:::
+
+::: {.content-visible when-format="typst"}
+![Scores out of 100, each with its 95% interval](_chart.svg){width="70%" fig-alt="Each model's score with its 95% interval, for all conversations, for laypeople, for health professionals and adjusted for length. The same numbers are in the table below."}
+:::
 
 ::: {.table-scroll tabindex="0" role="region" aria-label="Scores by model and user group"}
 {{< include _table-scores.md >}}
@@ -238,6 +274,10 @@ HealthBench's expertise-tailored communication.* haau3 Research. <https://doi.or
 
 The DOI names the archived release of this site that holds the note, its code and its run logs
 (v0.1.1).
+
+::: {.content-visible when-format="html"}
+This note is also a [PDF](healthbench-expertise-tailored.pdf).
+:::
 
 This note's writing and results are under
 [CC BY 4.0](https://github.com/haau3/research/blob/main/LICENSE-CC-BY-4.0), and its code under

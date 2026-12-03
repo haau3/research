@@ -136,6 +136,8 @@ def note_nodes(page: str, url: str, folder: Path) -> list[dict[str, Any]]:
     }
     if published:
         article["datePublished"] = published
+    if keywords := meta(page, "keywords"):
+        article["keywords"] = keywords
     if modified and modified != published:
         article["dateModified"] = modified
     logs = sorted((folder / "logs").glob("*.eval")) if (folder / "logs").is_dir() else []

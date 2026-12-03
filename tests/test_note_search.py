@@ -1,5 +1,5 @@
 """Every note can be found: it turns on Google Scholar's citation tags and gives the citation they are
-filled from, with its own address; and the site gives every page a large link preview with a default
+filled from, with its own address and its PDF; and the site gives every page a large link preview with a default
 card, an icon, a canonical address and an llms.txt entry.
 Google Scholar's tags stay off the other pages, so they never look like papers. Once a note's release
 has its DOI, the front matter and the "How to cite" section give the same one.
@@ -33,6 +33,9 @@ def search_problems(folder: str, text: str) -> list[str]:
         "  type: report": "citation type report",
         "  publisher: haau3 Research": "citation publisher",
         f"  url: {SITE}/notes/{folder}/": f"citation url {SITE}/notes/{folder}/",
+        f"  pdf-url: {SITE}/notes/{folder}/{folder}.pdf": f"citation pdf-url {SITE}/notes/{folder}/{folder}.pdf",
+        f"    output-file: {folder}.pdf": f"a PDF named {folder}.pdf",
+        "format-links: false": "format-links: false",
     }
     return [name for line, name in wanted.items() if line not in head]
 
@@ -62,7 +65,9 @@ class EveryNote(unittest.TestCase):
         # The control: a front matter without them, and one whose address names another folder.
         self.assertIn("google-scholar: true", search_problems("a-note", "---\ntitle: A note\n---\n"))
         moved = "---\ngoogle-scholar: true\nappendix-cite-as: false\ncitation:\n  type: report\n"
-        moved += f"  publisher: haau3 Research\n  url: {SITE}/notes/old-name/\n---\n"
+        moved += f"  publisher: haau3 Research\n  url: {SITE}/notes/old-name/\n"
+        moved += f"  pdf-url: {SITE}/notes/new-name/new-name.pdf\nformat-links: false\nformat:\n  typst:\n"
+        moved += "    output-file: new-name.pdf\n---\n"
         self.assertEqual(search_problems("new-name", moved), [f"citation url {SITE}/notes/new-name/"])
 
 

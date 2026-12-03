@@ -81,6 +81,39 @@ class ASite(unittest.TestCase):
         (self.site / "llms.txt").unlink()
         self.assertEqual(check_site.problems(self.site), ["llms.txt: missing"])
 
+    def test_a_paper_must_name_its_pdf_and_the_pdf_must_be_there(self) -> None:
+        note = self.site / "notes" / "a-note" / "index.html"
+        scholar = '<meta name="citation_title" content="A note">\n'
+        pdf = f'<meta name="citation_pdf_url" content="{SITE}/notes/a-note/a-note.pdf">\n'
+        base = page(f"{SITE}/notes/a-note/", ["WebSite", "ScholarlyArticle", "Dataset"])
+        note.write_text(base.replace("</head>", scholar + "</head>"))
+        self.assertEqual(check_site.problems(self.site), ["notes/a-note/index.html: Google Scholar's tags name no PDF"])
+        note.write_text(base.replace("</head>", scholar + pdf + "</head>"))
+        self.assertEqual(
+            check_site.problems(self.site), [f"notes/a-note/index.html: its PDF {SITE}/notes/a-note/a-note.pdf is missing"]
+        )
+        (self.site / "notes" / "a-note" / "a-note.pdf").write_bytes(b"the PDF")
+        self.assertEqual(check_site.problems(self.site), [])
+        elsewhere = pdf.replace("/notes/a-note/a-note.pdf", "/a-note.pdf")
+        note.write_text(base.replace("</head>", scholar + elsewhere + "</head>"))
+        self.assertEqual(
+            check_site.problems(self.site), [f"notes/a-note/index.html: its PDF {SITE}/a-note.pdf is not beside it"]
+        )
+
+    def test_a_pdf_set_in_a_font_that_is_not_the_sites_is_named(self) -> None:
+        # The control: Typst's own serif, which it falls back to when it cannot find the site's fonts.
+        note = self.site / "notes" / "a-note" / "index.html"
+        tags = f'<meta name="citation_title" content="A note">\n<meta name="citation_pdf_url" content="{SITE}/notes/a-note/a-note.pdf">\n'
+        note.write_text(page(f"{SITE}/notes/a-note/", ["WebSite", "ScholarlyArticle", "Dataset"]).replace("</head>", tags + "</head>"))
+        pdf = self.site / "notes" / "a-note" / "a-note.pdf"
+        pdf.write_bytes(b"<< /BaseFont /ABCDEF+Geist-Regular >> << /BaseFont /GHIJKL+Fraunces-SemiBold >>")
+        self.assertEqual(check_site.problems(self.site), [])
+        pdf.write_bytes(b"<< /BaseFont /ABCDEF+Geist-Regular >> << /BaseFont /MNOPQR+LibertinusSerif-Regular >>")
+        self.assertEqual(
+            check_site.problems(self.site),
+            ["notes/a-note/index.html: its PDF is set in fonts that are not the site's: LibertinusSerif-Regular"],
+        )
+
     def test_a_short_dataset_description_is_named(self) -> None:
         graph = json.dumps({"@graph": [{"@type": "WebSite"}, {"@type": "ScholarlyArticle"}, {"@type": "Dataset", "description": "Logs."}]})
         text = page(f"{SITE}/notes/a-note/", []).replace('{"@context": "https://schema.org", "@graph": []}', graph)

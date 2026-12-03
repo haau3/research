@@ -9,6 +9,8 @@ It fails on any of these, naming the page:
 - a page without a canonical address, a description, a link-card image or the site's icon;
 - a page without its structured data, or a note without its ScholarlyArticle and its Dataset, or a
   Dataset whose description is shorter than the 50 characters Google's Dataset Search asks for;
+- a note whose Google Scholar tags name no PDF, or name one that is not beside it, is missing or is
+  over the 5 MB Scholar reads, or is set in a font other than the site's own (scripts/print_fonts.py);
 - a missing `llms.txt`, notes feed, `favicon.ico` or `library/references.json`.
 
 Standard library only. The build runs it after rendering, before the accessibility scan.
@@ -22,8 +24,10 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from print_fonts import NAMES as PDF_FONTS  # noqa: E402
 from site_addresses import LOC, clean_address  # noqa: E402
 
+SITE = "https://research.haau3.com"
 FILES = ("llms.txt", "notes/index.xml", "favicon.ico", "library/references.json", "sitemap.xml")
 HREF = re.compile(r'<a\b[^>]*?\bhref="([^"]*)"')
 JSONLD = re.compile(r'<script type="application/ld\+json" id="site-jsonld">\n(.*?)\n</script>', re.S)
@@ -70,6 +74,8 @@ def page_problems(relative: str, page: str) -> list[str]:
         for wanted in ("ScholarlyArticle", "Dataset"):
             if wanted not in types:
                 found.append(f"{relative}: no {wanted}")
+    if has_meta(page, "citation_title") and not has_meta(page, "citation_pdf_url"):
+        found.append(f"{relative}: Google Scholar's tags name no PDF")
     for node in nodes:
         if node.get("@type") == "Dataset" and not 50 <= len(node.get("description", "")) <= 5000:
             found.append(f"{relative}: a Dataset description of {len(node.get('description', ''))} characters")
@@ -101,7 +107,35 @@ def problems(site: Path) -> list[str]:
         found += page_problems(relative, page)
         if address := canonical(page):
             canonicals[relative] = address
+        found += pdf_problems(site, relative, page)
     return found + sitemap_problems(site, canonicals)
+
+
+def pdf_problems(site: Path, relative: str, page: str) -> list[str]:
+    """The PDF a page names to Google Scholar is on the site, beside the page, under its 5 MB, and
+    set in the site's own fonts: Typst falls back to a font of its own, with only a warning, when it
+    cannot find one."""
+    found = re.search(r'<meta name="citation_pdf_url" content="([^"]*)"', page)
+    if not found:
+        return []
+    url = found.group(1)
+    folder = relative.rsplit("/", 1)[0] + "/" if "/" in relative else ""
+    if not url.startswith(f"{SITE}/{folder}") or "/" in url.removeprefix(f"{SITE}/{folder}"):
+        return [f"{relative}: its PDF {url} is not beside it"]
+    path = site / url.removeprefix(f"{SITE}/")
+    if not path.exists():
+        return [f"{relative}: its PDF {url} is missing"]
+    if path.stat().st_size > 5_000_000:
+        return [f"{relative}: its PDF is {path.stat().st_size:,} bytes, over Google Scholar's 5 MB"]
+    if others := sorted(pdf_fonts(path.read_bytes()) - PDF_FONTS):
+        return [f"{relative}: its PDF is set in fonts that are not the site's: {', '.join(others)}"]
+    return []
+
+
+def pdf_fonts(pdf: bytes) -> set[str]:
+    """The fonts a PDF embeds, by name, without the six-letter tag a subset carries (ABCDEF+Geist-Bold)."""
+    names = re.findall(rb"/BaseFont\s*/([^\s/<>\[\]()]+)", pdf)
+    return {name.decode("latin-1").split("+", 1)[-1] for name in names}
 
 
 def main() -> int:
