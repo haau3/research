@@ -100,6 +100,20 @@ class ASite(unittest.TestCase):
             check_site.problems(self.site), [f"notes/a-note/index.html: its PDF {SITE}/a-note.pdf is not beside it"]
         )
 
+    def test_a_pdf_set_in_a_font_that_is_not_the_sites_is_named(self) -> None:
+        # The control: Typst's own serif, which it falls back to when it cannot find the site's fonts.
+        note = self.site / "notes" / "a-note" / "index.html"
+        tags = f'<meta name="citation_title" content="A note">\n<meta name="citation_pdf_url" content="{SITE}/notes/a-note/a-note.pdf">\n'
+        note.write_text(page(f"{SITE}/notes/a-note/", ["WebSite", "ScholarlyArticle", "Dataset"]).replace("</head>", tags + "</head>"))
+        pdf = self.site / "notes" / "a-note" / "a-note.pdf"
+        pdf.write_bytes(b"<< /BaseFont /ABCDEF+Geist-Regular >> << /BaseFont /GHIJKL+Fraunces-SemiBold >>")
+        self.assertEqual(check_site.problems(self.site), [])
+        pdf.write_bytes(b"<< /BaseFont /ABCDEF+Geist-Regular >> << /BaseFont /MNOPQR+LibertinusSerif-Regular >>")
+        self.assertEqual(
+            check_site.problems(self.site),
+            ["notes/a-note/index.html: its PDF is set in fonts that are not the site's: LibertinusSerif-Regular"],
+        )
+
     def test_a_short_dataset_description_is_named(self) -> None:
         graph = json.dumps({"@graph": [{"@type": "WebSite"}, {"@type": "ScholarlyArticle"}, {"@type": "Dataset", "description": "Logs."}]})
         text = page(f"{SITE}/notes/a-note/", []).replace('{"@context": "https://schema.org", "@graph": []}', graph)
