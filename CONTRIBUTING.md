@@ -72,6 +72,13 @@ chart appear in the PDF as print copies, `_overview.svg` and `_chart.svg`, which
 inside `::: {.content-visible when-format="typst"}`, and the inline SVG inside the same block for
 `html`. Scholar reads a PDF of up to 5 MB.
 
+The PDF is set like the page. Its type is the site's own, from fixed-weight TrueType copies in
+`brand/fonts` that `scripts/print_fonts.py` makes from the site's font files (Typst reads neither
+WOFF2 nor a variable font's weights; run it again when one of those files changes). Its text is
+ragged, never justified or hyphenated, by `brand/print.typ`, which a note's `typst` format includes
+with `include-in-header: file: ../../brand/print.typ`. The build fails on a PDF set in any other
+font, since Typst falls back to its own with only a warning.
+
 **A note's own archive record.** A note's DOI is today the release of this whole repository.
 `uv run python scripts/zenodo_note.py <folder>` prints what a record of the note's own would say on
 Zenodo (a report, with its title, abstract, keywords, author and ORCID iD, licence, page and the
