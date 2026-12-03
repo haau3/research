@@ -1,5 +1,6 @@
 ---
 title: About haau3 Research
+description: "What haau3 Research is and is not, the three things that stay closed, who writes the clinical criteria, how every note is made, the licences, and how to cite it."
 ---
 
 ## What it is

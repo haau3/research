@@ -6,6 +6,9 @@ doi: 10.5281/zenodo.24573238
 author:
   - name: Brian K. Fung
     affiliation: haau3
+# The link card a share of this page shows, drawn by scripts/cards.py.
+image: card.png
+image-alt: "The note's title beside a diagram of the experiment: a HealthBench conversation answered by Claude Opus 5.5 and by Gemma 3 12B on a laptop, each answer checked by GPT-4.1 against the physicians' checklist."
 metadata-files:
   - _results.yml
 # Google Scholar's citation tags, filled from `citation`. The page's own "How to cite" section

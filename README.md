@@ -19,6 +19,8 @@ reference managers such as Zotero can import.
 - **Code:** [MIT](LICENSE).
 - **Fonts** (`brand/fonts/`): Fraunces, Geist and Geist Mono, each under the SIL Open Font
   Licence 1.1 beside it.
+- **haau3's mark** (`brand/mark.png`, `brand/favicon.png`, `favicon.ico`, and the link cards that
+  show it): haau3's own, under neither licence.
 
 Copyright 2026 Brian K. Fung Media LLC, doing business as haau3. To cite this work, see
 [CITATION.cff](CITATION.cff).

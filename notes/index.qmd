@@ -1,6 +1,7 @@
 ---
 title: Notes
 subtitle: Short write-ups of small experiments, each with its code, run logs and cost.
+description: "Short write-ups of small experiments on how AI models answer health questions, each with its code, run logs, results with their uncertainty, and what it cost."
 listing:
   contents: "*/index.qmd"
   sort: "date desc"

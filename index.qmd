@@ -1,6 +1,7 @@
 ---
 title: haau3 Research
 subtitle: Open research on caregiving, with and without AI.
+description: "Small experiments on how AI models answer health questions, each published with its code, run logs and cost, and a library of research on caregiving."
 listing:
   id: latest-notes
   contents: "notes/*/index.qmd"
