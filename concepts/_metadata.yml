@@ -1,4 +1,9 @@
 # Settings every page under concepts/ shares.
 # A concept page shows the day it last changed under this label.
+# The pages are written in his voice, so each names him as its author.
+author:
+  - name: Brian K. Fung
+    url: https://www.briankfung.com/
+    orcid: 0000-0002-5951-3770
 language:
   title-block-modified: Last updated

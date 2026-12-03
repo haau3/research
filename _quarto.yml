@@ -10,6 +10,17 @@ project:
     - "concepts/*/index.qmd"
     - "library/index.qmd"
     - "library/*/index.qmd"
+  # Served as they are: the icon browsers ask for at the root, the site's link card, and the Library's
+  # entries in CSL-JSON, which the Library's structured data names as its download.
+  resources:
+    - favicon.ico
+    - brand/card.png
+    - library/references.json
+  # After every render: each page's links and the sitemap use the address the page names as its own,
+  # and each page gets its structured data (schema.org JSON-LD). Standard library only.
+  post-render:
+    - scripts/site_addresses.py
+    - scripts/site_jsonld.py
 # A note's numbers are made from its logs by `uv run python scripts/note_numbers.py`, and the Library's
 # pages from its entries by `uv run python scripts/library.py build`; the build runs both before
 # rendering. Neither is a Quarto pre-render script, because Quarto reads a page's included files
@@ -22,8 +33,15 @@ website:
   repo-url: https://github.com/haau3/research
   # For search: link previews when a page is shared, and each page's one true address (canonical-url,
   # under html). Google Scholar's tags are switched on in each note, so other pages never look like papers.
+  # A page with no card of its own shows the site's; scripts/cards.py draws them.
+  favicon: brand/favicon.png
+  image: brand/card.png
+  image-alt: "haau3 Research: open research on caregiving, with and without AI."
   open-graph: true
-  twitter-card: true
+  twitter-card:
+    card-style: summary_large_image
+  # For agents: llms.txt lists every page, and each page gets a Markdown copy beside it (.llms.md).
+  llms-txt: true
   navbar:
     left:
       - href: notes/index.qmd

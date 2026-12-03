@@ -1,5 +1,6 @@
 """Every note can be found: it turns on Google Scholar's citation tags and gives the citation they are
-filled from, with its own address; and the site gives every page link previews and a canonical address.
+filled from, with its own address; and the site gives every page a large link preview with a default
+card, an icon, a canonical address and an llms.txt entry.
 Google Scholar's tags stay off the other pages, so they never look like papers. Once a note's release
 has its DOI, the front matter and the "How to cite" section give the same one.
 
@@ -84,7 +85,14 @@ class EveryNote(unittest.TestCase):
 class TheSite(unittest.TestCase):
     def test_link_previews_and_canonical_addresses_on_every_page(self) -> None:
         config = (ROOT / "_quarto.yml").read_text().splitlines()
-        for line in ("  open-graph: true", "  twitter-card: true", "    canonical-url: true"):
+        for line in (
+            "  open-graph: true",
+            "    card-style: summary_large_image",
+            "  image: brand/card.png",
+            "  favicon: brand/favicon.png",
+            "  llms-txt: true",
+            "    canonical-url: true",
+        ):
             with self.subTest(line=line.strip()):
                 self.assertIn(line, config)
 

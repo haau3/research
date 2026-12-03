@@ -1,0 +1,33 @@
+{
+  "@type": "Person",
+  "@id": "https://www.briankfung.com/#person",
+  "name": "Brian K. Fung",
+  "givenName": "Brian",
+  "familyName": "Fung",
+  "alternateName": [
+    "Brian Fung",
+    "Brian K Fung",
+    "briankfung"
+  ],
+  "honorificSuffix": "PharmD, MPH, CNA",
+  "url": "https://www.briankfung.com/",
+  "description": "Clinician-engineer working to connect the world's healthcare data. Founder of haau3, a free app that gathers a loved one's health records in one place for caregivers, and of OpenClinTech, where I teach clinicians to build software. PharmD, MPH, CNA.",
+  "disambiguatingDescription": "Not the technology journalist of the same name.",
+  "jobTitle": "Founder",
+  "identifier": {
+    "@type": "PropertyValue",
+    "propertyID": "ORCID",
+    "value": "0000-0002-5951-3770"
+  },
+  "sameAs": [
+    "https://cv.briankfung.com",
+    "https://orcid.org/0000-0002-5951-3770",
+    "https://scholar.google.com/citations?user=y4XyGLwAAAAJ",
+    "https://www.wikidata.org/wiki/Q141756710",
+    "https://www.youtube.com/@briankfung",
+    "https://github.com/briankfung",
+    "https://www.linkedin.com/in/briankfung/",
+    "https://x.com/briankfung",
+    "https://www.instagram.com/briankfung/"
+  ]
+}

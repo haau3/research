@@ -40,6 +40,7 @@ uv run python scripts/note_numbers.py   # every note's numbers, from its logs
 uv run quarto preview                   # the site, refreshed as you edit
 uv run quarto render                    # the whole site, into _site/
 python3 -I scripts/check_text_size.py _site
+python3 -I scripts/check_site.py _site
 uv run quarto call axe _site --fail-on minor
 uv run python -m unittest discover -s tests
 ```
@@ -57,8 +58,9 @@ Quarto's `{{< meta >}}` and includes the tables and chart `figures.py` writes.
 
 A note's front matter turns on Google Scholar's citation tags (`google-scholar: true`) and gives the
 `citation` they are filled from: `type: report`, `publisher: haau3 Research` and the note's `url`.
-Its own "How to cite" section replaces Quarto's appendix (`appendix-cite-as: false`). Every page
-gets link previews and a canonical address from `_quarto.yml`.
+Its own "How to cite" section replaces Quarto's appendix (`appendix-cite-as: false`). Its author
+gives a `url` (https://www.briankfung.com/) and an `orcid`, and its `image` is its link card,
+`card.png` in its folder (see "Search, link previews and agents" below).
 
 Once a note is merged it is released as a new version on GitHub, and Zenodo archives the release
 and gives it a DOI within a few minutes. A follow-up pull request then puts that DOI on the note: as
@@ -138,6 +140,33 @@ written in DataCite's query syntax, over `titles.title` and `descriptions.descri
 changes, run the search by hand from an earlier date once, so the papers the new query finds before
 the usual window are screened too: `gh workflow run library-search.yml -f since=YYYY-MM-DD`. Papers
 the Library holds or has set aside drop out.
+
+## Search, link previews and agents
+
+What search engines, link previews and agents read is made by the build and checked after it:
+
+- **One address per page.** A page's canonical address is its folder (`/notes/x/`). After every
+  render, `scripts/site_addresses.py` rewrites the site's own links and the sitemap to that form,
+  since GitHub Pages serves `/notes/x/index.html` too and cannot redirect it. A sitemap entry's date
+  is its page's `date-modified` or `date`, or none.
+- **Structured data.** After every render, `scripts/site_jsonld.py` gives each page one schema.org
+  block: the site, haau3 Research, haau3 and the author, each under a fixed `@id`, then the page's own
+  node (a note's ScholarlyArticle and the Dataset of its run logs, a concept's Article, the About
+  page, the Library's Dataset). The author's node is `brand/person.json`, copied from the JSON-LD of
+  https://www.briankfung.com/, which keeps it; copy it again when it changes there.
+- **Link cards.** A shared page shows its card, 1200 by 630 pixels: the site's (`brand/card.png`) or
+  a note's own (`card.png` in its folder, its title beside its overview diagram). `scripts/cards.py`
+  draws them with Chrome on the computer that writes a note; the build never runs it. A new note's
+  pull request runs it and commits the card, and `tests/test_cards.py` fails a note without one.
+- **For agents and readers:** Quarto writes `llms.txt` and a Markdown copy of each page
+  (`*.llms.md`), and the notes' feed (`notes/index.xml`).
+
+`scripts/check_site.py` reads the rendered site and fails on a page that breaks any of these, and
+the build runs it after rendering:
+
+```sh
+python3 -I scripts/check_site.py _site
+```
 
 ## Accessibility
 

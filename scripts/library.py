@@ -531,7 +531,9 @@ def json_ld(area: dict[str, Any], listed: list[dict[str, Any]], theme_names: dic
         "@type": "CollectionPage",
         "name": area["title"],
         "url": f"{SITE}/library/{area['id']}/",
-        "isPartOf": {"@type": "WebSite", "name": "haau3 Research", "url": SITE},
+        # The site and its publisher, by the @ids every page's own block defines (scripts/site_jsonld.py).
+        "isPartOf": {"@id": f"{SITE}/#website"},
+        "publisher": {"@id": f"{SITE}/#organization"},
         "mainEntity": {
             "@type": "ItemList",
             "numberOfItems": len(listed),

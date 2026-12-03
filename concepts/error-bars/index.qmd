@@ -1,5 +1,7 @@
 ---
 title: Error bars
+# The browser tab's and search result's title, which names the field's term; the heading keeps the title above.
+pagetitle: "Error bars: standard errors and confidence intervals for benchmark scores"
 description: "How sure a benchmark score is: the standard error, the 95% interval, and why two models are compared question by question."
 order: 4
 # Set by hand whenever this page changes. A test holds it no earlier than the newest note it lists.

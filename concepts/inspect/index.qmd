@@ -1,5 +1,7 @@
 ---
 title: Inspect's basics
+# The browser tab's and search result's title, which names the field's term; the heading keeps the title above.
+pagetitle: "Inspect's basics: tasks, solvers and scorers in Inspect AI"
 description: "What an evaluation is made of in Inspect, what a run leaves behind, and how to use one somebody else already wrote."
 order: 1
 # Set by hand whenever this page changes. A test holds it no earlier than the newest note it lists.

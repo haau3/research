@@ -43,6 +43,10 @@ jobs:
         run: uv run quarto render
       - name: Body text is 16 px or more
         run: python3 -I scripts/check_text_size.py _site
+      # What search engines, link previews and agents read: one address per page, a description,
+      # a card and an icon on every page, each page's structured data, llms.txt and the feed.
+      - name: Search, link previews and agents
+        run: python3 -I scripts/check_site.py _site
       # The runner's own Chrome takes longer to start than the scan waits for, so the scan uses the
       # headless Chrome Quarto installs (the current stable from Chrome for Testing), as Quarto's
       # own recipe for CI does.
