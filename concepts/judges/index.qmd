@@ -1,5 +1,7 @@
 ---
 title: A model as the judge
+# The browser tab's and search result's title, which names the field's term; the heading keeps the title above.
+pagetitle: "A model as the judge (LLM-as-a-judge), checked against physicians"
 description: "Why a model grades HealthBench's answers, how to check that judge against physicians before trusting it, and why it matters when a judge is retired."
 order: 3
 # Set by hand whenever this page changes. A test holds it no earlier than the newest note it lists.

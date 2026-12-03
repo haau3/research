@@ -1,5 +1,7 @@
 ---
 title: Open-weight models on a laptop
+# The browser tab's and search result's title, which names the field's term; the heading keeps the title above.
+pagetitle: "Open-weight models on a laptop: quantization and pinned versions"
 description: "Running a free model on an ordinary laptop: shrinking it to fit, pinning the exact version, and what it gives up against a frontier model through an API."
 order: 6
 # Set by hand whenever this page changes. A test holds it no earlier than the newest note it lists.
