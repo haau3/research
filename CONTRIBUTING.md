@@ -62,6 +62,21 @@ Its own "How to cite" section replaces Quarto's appendix (`appendix-cite-as: fal
 gives a `url` (https://www.briankfung.com/) and an `orcid`, and its `image` is its link card,
 `card.png` in its folder (see "Search, link previews and agents" below).
 
+**Each note is also a PDF**, for archives and for Google Scholar, which asks an author's own site for
+one. Its front matter adds the `typst` format with `output-file: <folder>.pdf` beside `html`, gives
+the PDF's address as `pdf-url` in its `citation` (Scholar's `citation_pdf_url`), and turns Quarto's
+"Other formats" list off (`format-links: false`), which would label the PDF "Typst"; "How to cite"
+links it instead. A PDF has no stylesheet and Typst leaves inline HTML out, so the page's diagram and
+chart appear in the PDF as print copies, `_overview.svg` and `_chart.svg`, which
+`scripts/print_figures.py` makes after every note's numbers, in light mode's colours. Each is shown
+inside `::: {.content-visible when-format="typst"}`, and the inline SVG inside the same block for
+`html`. Scholar reads a PDF of up to 5 MB.
+
+**A note's own archive record.** A note's DOI is today the release of this whole repository.
+`uv run python scripts/zenodo_note.py <folder>` prints what a record of the note's own would say on
+Zenodo (a report, with its title, abstract, keywords, author and ORCID iD, licence, page and the
+release that holds its code and logs) and sends nothing.
+
 Once a note is merged it is released as a new version on GitHub, and Zenodo archives the release
 and gives it a DOI within a few minutes. A follow-up pull request then puts that DOI on the note: as
 `doi:` in its front matter, which adds it to the page's header and Scholar's tags, and in its "How to
