@@ -10,6 +10,7 @@ listing:
   date-format: long
   sort-ui: false
   filter-ui: false
+  feed: true
 ---
 
 What the notes taught us is on [Concepts](../concepts/index.qmd): each idea explained once, with the

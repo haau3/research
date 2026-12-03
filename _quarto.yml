@@ -40,6 +40,8 @@ website:
   open-graph: true
   twitter-card:
     card-style: summary_large_image
+  # For agents: llms.txt lists every page, and each page gets a Markdown copy beside it (.llms.md).
+  llms-txt: true
   navbar:
     left:
       - href: notes/index.qmd
