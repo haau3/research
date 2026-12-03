@@ -10,6 +10,10 @@ project:
     - "concepts/*/index.qmd"
     - "library/index.qmd"
     - "library/*/index.qmd"
+  # After every render: each page's links and the sitemap use the address the page names as its own.
+  # Standard library only.
+  post-render:
+    - scripts/site_addresses.py
 # A note's numbers are made from its logs by `uv run python scripts/note_numbers.py`, and the Library's
 # pages from its entries by `uv run python scripts/library.py build`; the build runs both before
 # rendering. Neither is a Quarto pre-render script, because Quarto reads a page's included files
