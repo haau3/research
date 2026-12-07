@@ -14,19 +14,19 @@ dev = [
   "jsonschema==4.26.0",
 ]
 # Inspect reads the run logs when the site builds: every number on a note is computed from them.
-notes = ["inspect-ai==0.3.291"]
+notes = ["inspect-ai==0.3.294"]
 # What runs an evaluation, on the laptop only (`uv sync --group harness`): Inspect's ready-made
 # evaluations, the two providers' SDKs, and mlx-lm, which serves an open-weight model on Apple
 # Silicon. The build never installs these.
 harness = [
-  "inspect-evals[healthbench]==0.29.0",
-  "anthropic==2.12.0",
-  "openai==3.57.0",
+  "inspect-evals[healthbench]==0.30.0",
+  "anthropic==2.17.0",
+  "openai==3.63.0",
   "mlx-lm==0.32.2; sys_platform == 'darwin' and platform_machine == 'arm64'",
 ]
 # What drafts the Library's entries (`uv sync --group library`): Anthropic's SDK, on the laptop and in
 # the monthly search workflow. The build never installs it.
-library = ["anthropic==2.12.0"]
+library = ["anthropic==2.17.0"]
 
 [tool.uv]
 package = false
