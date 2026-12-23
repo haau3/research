@@ -202,7 +202,7 @@ wheels = [
 
 [[package]]
 name = "anthropic"
-version = "2.17.0"
+version = "2.22.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "anyio" },
@@ -214,9 +214,9 @@ dependencies = [
     { name = "sniffio" },
     { name = "typing-extensions" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/c6/66/8f44d58654a75742db49a98c469d6faf33b48d67686a7d3f878af6ba90b8/anthropic-2.17.0.tar.gz", hash = "sha256:1be6bc44c4eca7e439432737e4af5c7a2d4935c5ebbf7b24cb75560c238a5934", size = 2232634, upload-time = "2026-12-03T18:31:51.1Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/e6/44/5c48d9632b65c716ad35d096a079766c2a3729cb5021f6cfdcc0276ae2c5/anthropic-2.22.0.tar.gz", hash = "sha256:333df25d6a10e8aae62fd132ebe2571b2eba141cd13d451c588e2743d60031c4", size = 2409311, upload-time = "2026-12-16T16:43:00.985Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/5e/c0/760c78d1d3cc1f083468aaeeed5bb69475bab7a331ec04201617842c3e7f/anthropic-2.17.0-py3-none-any.whl", hash = "sha256:0fdabdad0430b23d10329ffbc6f1704bdef5c98e262898ecd210161623b0668a", size = 2889194, upload-time = "2026-12-03T18:31:49.388Z" },
+    { url = "https://files.pythonhosted.org/packages/4c/05/20169d4d7813040299754fe2a63bbbf6f99c00507a4fd9dfb804738d80a6/anthropic-2.22.0-py3-none-any.whl", hash = "sha256:0c32bd48c16284937c6965780c13ae0a4116e87c68edb91fe95aad726135d062", size = 3191347, upload-time = "2026-12-16T16:42:59.399Z" },
 ]
 
 [[package]]
@@ -742,7 +742,7 @@ wheels = [
 
 [[package]]
 name = "inspect-ai"
-version = "0.3.294"
+version = "0.3.298"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "agent-client-protocol" },
@@ -785,9 +785,9 @@ dependencies = [
     { name = "zipp" },
     { name = "zstandard" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/09/a9/b01e6aeb019c2e7960d7a8de041673dc0cc23d5b7cb686eeae5d6d929c19/inspect_ai-0.3.294.tar.gz", hash = "sha256:454e07c82eeccbad26012c6e76bd11f0f88556825afb3bc3a8b5393204c9dfaf", size = 8053420, upload-time = "2026-12-01T23:04:19.811Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/31/3a/0790c1e70f6554a0e7c176f221d995ba112361064971d98373380b83b59e/inspect_ai-0.3.298.tar.gz", hash = "sha256:6d9abb714855689d49b4e2a801bc75f545e44029dfbd147ce4e01613d152a36e", size = 8257361, upload-time = "2026-12-16T15:46:22.636Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/ee/40/7ec4c8d25ca5d73f18f537dac7dfb3adbe6d5ea31d283378df80cb1cd1dc/inspect_ai-0.3.294-py3-none-any.whl", hash = "sha256:bb9793ffd1677d1dd929cba37b43b5143a02800ec380f15ced6fa26db842d592", size = 35993988, upload-time = "2026-12-01T23:04:16.215Z" },
+    { url = "https://files.pythonhosted.org/packages/d5/d0/b7926dd5c1dcdfa5b0146a8a3615e0737c83df7e3a0c22de5148c357f070/inspect_ai-0.3.298-py3-none-any.whl", hash = "sha256:74532e9d991c64c68b1895a7d41a217998a6bced4506776afcaff4edacb5bf2e", size = 36223586, upload-time = "2026-12-16T15:46:19.358Z" },
 ]
 
 [[package]]
@@ -1484,7 +1484,7 @@ wheels = [
 
 [[package]]
 name = "openai"
-version = "3.63.0"
+version = "3.73.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "anyio" },
@@ -1494,9 +1494,9 @@ dependencies = [
     { name = "sniffio" },
     { name = "typing-extensions" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/a3/f9/8cd6cb229260dd80be128079f27c705ffe2e828cad446b73d3b72b3da942/openai-3.63.0.tar.gz", hash = "sha256:d97e2cc745641c855140205671aea7b5d262219764340916ee4d96b94c806ce4", size = 2419406, upload-time = "2026-12-03T05:41:34.297Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/ba/88/3138c2db3953c0cc5aed8f0a06102221aae2d63f03a99774f87a0caee8ae/openai-3.73.0.tar.gz", hash = "sha256:3ac176dc3035b6e89221285916e27443fb0418ea8f3576eb662dc46886024da6", size = 2681907, upload-time = "2026-12-18T03:38:44.157Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/7b/b7/ef0bc74ed9d6d0c79a0b50bb36963a184a4631385eb1354c01630251b534/openai-3.63.0-py3-none-any.whl", hash = "sha256:51dbe5be02a11eb18b8ac35f2e89bdfbed42b40516f371648197bf7c4e721625", size = 2483418, upload-time = "2026-12-03T05:41:32.002Z" },
+    { url = "https://files.pythonhosted.org/packages/d3/0d/ec5ab29d5ad93c863c8b3f29b0e1935accb322667725d5de80ea2eb174f6/openai-3.73.0-py3-none-any.whl", hash = "sha256:5c9aa0ee3dc8c98c69ffd296dd40b9b69dea4473f4443d741829b9b84d71410e", size = 2739150, upload-time = "2026-12-18T03:38:41.702Z" },
 ]
 
 [[package]]
@@ -2077,13 +2077,13 @@ dev = [
     { name = "quarto-cli", specifier = "==1.11.9" },
 ]
 harness = [
-    { name = "anthropic", specifier = "==2.17.0" },
+    { name = "anthropic", specifier = "==2.22.0" },
     { name = "inspect-evals", extras = ["healthbench"], specifier = "==0.30.0" },
     { name = "mlx-lm", marker = "platform_machine == 'arm64' and sys_platform == 'darwin'", specifier = "==0.32.2" },
-    { name = "openai", specifier = "==3.63.0" },
+    { name = "openai", specifier = "==3.73.0" },
 ]
-library = [{ name = "anthropic", specifier = "==2.17.0" }]
-notes = [{ name = "inspect-ai", specifier = "==0.3.294" }]
+library = [{ name = "anthropic", specifier = "==2.22.0" }]
+notes = [{ name = "inspect-ai", specifier = "==0.3.298" }]
 
 [[package]]
 name = "rich"
