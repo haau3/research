@@ -10,7 +10,7 @@ dependencies = []
 # workflow build with the same one: `uv run quarto render`. jsonschema checks every Library entry
 # against CSL's own schema before the Library's pages are built (scripts/library.py).
 dev = [
-  "quarto-cli==1.11.9",
+  "quarto-cli==1.11.10",
   "jsonschema==4.26.0",
 ]
 # Inspect reads the run logs when the site builds: every number on a note is computed from them.
@@ -20,13 +20,13 @@ notes = ["inspect-ai==0.3.298"]
 # Silicon. The build never installs these.
 harness = [
   "inspect-evals[healthbench]==0.30.0",
-  "anthropic==2.22.0",
-  "openai==3.73.0",
+  "anthropic==2.25.0",
+  "openai==3.76.1",
   "mlx-lm==0.32.2; sys_platform == 'darwin' and platform_machine == 'arm64'",
 ]
 # What drafts the Library's entries (`uv sync --group library`): Anthropic's SDK, on the laptop and in
 # the monthly search workflow. The build never installs it.
-library = ["anthropic==2.22.0"]
+library = ["anthropic==2.25.0"]
 
 [tool.uv]
 package = false
