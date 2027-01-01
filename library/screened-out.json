@@ -3494,5 +3494,276 @@
     "reason": "not about AI that converses",
     "note": "Participatory workshops defining transparency for clinical AI in general; caregiver partners are one stakeholder group among many and no conversational AI is studied.",
     "search": "2026-12-02"
+  },
+  {
+    "title": "Comparing Human and Large Language Model Responses to Patients' Online Questions: Towards Multi-dimensional Patient-centered Support",
+    "pmid": "43256352",
+    "reason": "not about family caregivers of adults",
+    "note": "The work compares LLM and peer replies to patients' online lab-test questions, and caregivers are named only in the framing. A reviewer should check whether any of the OHC posts were written by caregivers asking on behalf of another adult, which would bring it into scope.",
+    "search": "2027-01-01"
+  },
+  {
+    "title": "Implementing an Artificial Intelligence Conversational Agent for Dementia Care Communication Training: Qualitative Findings From a Randomised Controlled Trial",
+    "doi": "10.1177/14713012261519924",
+    "pmid": "43255237",
+    "reason": "not about family caregivers of adults",
+    "note": "The conversational agent trains paid aged care workers in residential facilities, and no family caregivers took part.",
+    "search": "2027-01-01"
+  },
+  {
+    "title": "Housing instability, insecurity, and homelessness: what is the current state of the art in clinical assessment?",
+    "doi": "10.1097/MOP.0000000000001638",
+    "pmid": "43244710",
+    "reason": "not about family caregivers of adults",
+    "note": "Pediatric housing-need screening review; caregivers here are parents of children, and LLMs are mentioned only as text-analysis tools.",
+    "search": "2027-01-01"
+  },
+  {
+    "title": "The algorithmic mirror: Impact of Generative AI interventions and interactions on eating disorder and body dysmorphic disorder in adolescents - a scoping review",
+    "doi": "10.1016/j.bodyim.2026.102249",
+    "pmid": "43240162",
+    "reason": "not about family caregivers of adults",
+    "note": "The review centres on adolescents and young adults with eating and body image concerns, so the caregivers it mentions are most likely parents of minors. A reviewer should check whether any of the included caregiver-facing studies involve family caregivers of adults.",
+    "search": "2027-01-01"
+  },
+  {
+    "title": "Performance of Chinese Large Language Models on Caregiver-Facing Questions and Clinical Case Vignettes in Strabismus and Pediatric Ophthalmology: A Multidimensional Expert Evaluation",
+    "doi": "10.3390/vision10050109",
+    "pmid": "43239407",
+    "reason": "not about family caregivers of adults",
+    "note": "Caregiver-facing questions here are from parents about children's eye conditions (pediatric ophthalmology), not caregivers of adults.",
+    "search": "2027-01-01"
+  },
+  {
+    "title": "ChatGPT in pediatric ophthalmology: Comparative appraisal of free and paid versions using a multidomain expert framework",
+    "doi": "10.5662/wjm.127335",
+    "pmid": "43214331",
+    "reason": "not about family caregivers of adults",
+    "note": "Caregiver-facing questions concern pediatric eye disorders, so the caregivers are parents of children, which is outside the area.",
+    "search": "2027-01-01"
+  },
+  {
+    "title": "Large language model-assisted scoring of physician-administered parent interviews for autism screening in young children: a retrospective diagnostic case-control and agreement study",
+    "doi": "10.1186/s12888-026-08686-7",
+    "pmid": "43199921",
+    "reason": "not about family caregivers of adults",
+    "note": "The work concerns parents of young children screened for autism, and the LLM serves only as a tool that scores interview recordings without conversing with caregivers.",
+    "search": "2027-01-01"
+  },
+  {
+    "title": "SAFENET: Communicative Safety of Patient-Facing AI in Neuroendocrine Neoplasms",
+    "doi": "10.1530/ERC-26-0493",
+    "pmid": "43196460",
+    "reason": "not about family caregivers of adults",
+    "note": "Questions are described as 'patient and caregiver questions' in Italian, but the study is framed around patients and no caregiver took part. A reviewer should check the full text to see whether some questions are explicitly written from a caregiver's point of view, which would bring the paper into scope.",
+    "search": "2027-01-01"
+  },
+  {
+    "title": "Anticipated acceptance of generative AI among older adults with chronic heart failure: a qualitative study guided by UTAUT",
+    "doi": "10.1186/s12877-026-08320-x",
+    "pmid": "43193913",
+    "reason": "not about family caregivers of adults",
+    "note": "Participants are older patients with heart failure; family caregivers are mentioned only in the conclusions as a target for education.",
+    "search": "2027-01-01"
+  },
+  {
+    "title": "Kids' AVM-CareCompanion: development and preliminary evaluation of an AI chatbot for caregivers of children with extracranial arteriovenous malformations",
+    "doi": "10.1016/j.pedn.2026.12.012",
+    "pmid": "43192213",
+    "reason": "not about family caregivers of adults",
+    "note": "The chatbot is built for parents and caregivers of children with vascular malformations, so the care recipients are children and not adults.",
+    "search": "2027-01-01"
+  },
+  {
+    "title": "AI and the Metaverse as Potential Infrastructure for Global Health Workforce Training: an Oral Cancer Perspective",
+    "doi": "10.1007/s13187-026-03074-x",
+    "pmid": "43187955",
+    "reason": "not about family caregivers of adults",
+    "note": "A conceptual framework for training health workers in oral cancer care using the metaverse and generative AI; it does not involve family caregivers.",
+    "search": "2027-01-01"
+  },
+  {
+    "title": "Beyond the promise: Unintended consequences of patient-facing conversational artificial intelligence in supportive cancer care and implications for oncology nursing",
+    "doi": "10.1016/j.apjon.2026.101060",
+    "pmid": "43182524",
+    "reason": "not about family caregivers of adults",
+    "note": "Narrative review of patient-facing conversational AI in cancer care. It mentions families and caregivers, but its focus seems to be patients and nursing, and caregivers look incidental. A reviewer should check whether the full text substantively covers caregivers' use of these tools; if it does, include.",
+    "search": "2027-01-01"
+  },
+  {
+    "title": "Evaluation of Large Language Models of Artificial Intelligence for Herpetic Gingivostomatitis: A Time-Specific Expert-Rating Assessment",
+    "doi": "10.3390/jcm15239293",
+    "pmid": "43175246",
+    "reason": "not about family caregivers of adults",
+    "note": "Evaluates LLM answers on herpetic gingivostomatitis, a mostly paediatric condition rated by experts; caregivers are mentioned only in passing and would likely be parents of children, not family caregivers of adults.",
+    "search": "2027-01-01"
+  },
+  {
+    "title": "Beyond a tool: a topical review of GenAI as a developmental context in adolescence",
+    "doi": "10.1186/s13034-026-01200-7",
+    "pmid": "43173443",
+    "reason": "not about family caregivers of adults",
+    "note": "Review of generative AI in adolescent development; the caregivers it mentions are parents of adolescents, not family caregivers of adults.",
+    "search": "2027-01-01"
+  },
+  {
+    "title": "Infant physiological coupling with the semantic predictability of everyday caregiver speech",
+    "doi": "10.1016/j.infbeh.2026.102286",
+    "pmid": "43166077",
+    "reason": "not about family caregivers of adults",
+    "note": "Studies mothers and infants, and uses GPT-2 only as a research tool to measure how surprising their speech was, so it fails both the caregivers-of-adults and conversing-AI conditions.",
+    "search": "2027-01-01"
+  },
+  {
+    "title": "Eliciting Community Voice in Generative AI Conversational Agent Design for Parent-Child Interaction Therapy Among Low-Income Hispanic Caregivers: Focus Group Study",
+    "doi": "10.2196/105131",
+    "pmid": "43165859",
+    "reason": "not about family caregivers of adults",
+    "note": "The participants are parents of children aged 2 to 7 discussing a parenting chatbot, so no caregivers of adults are involved.",
+    "search": "2027-01-01"
+  },
+  {
+    "title": "Exploring the use of ChatGPT for patient navigation: A qualitative descriptive study",
+    "doi": "10.1177/20552076261512891",
+    "pmid": "43163057",
+    "reason": "not about family caregivers of adults",
+    "note": "Participants were 18 paid patient navigators; caregivers appear only as the subject of some interview questions about ChatGPT's potential drawbacks. A reviewer should check whether that counts as caregivers being the subject of what is measured.",
+    "search": "2027-01-01"
+  },
+  {
+    "title": "Deep Learning to Predict Caregiver's Distress Level in Palliative Care from Natural Language Conversations",
+    "doi": "10.25259/IJPC_244_2025",
+    "pmid": "43157593",
+    "reason": "not about AI that converses",
+    "note": "A CNN/BERT classifier predicts distress levels from conversations between caregivers and palliative care experts, which makes it a prediction model. ChatGPT was used only to generate synthetic training data, and the system does not converse with caregivers. A reviewer should confirm that using ChatGPT to generate the data does not bring it into scope.",
+    "search": "2027-01-01"
+  },
+  {
+    "title": "Does language change the answer? A bilingual evaluation of large language models for cast care in pediatric fractures",
+    "doi": "10.3389/fmed.2026.2011796",
+    "pmid": "43157153",
+    "reason": "not about family caregivers of adults",
+    "note": "The paper evaluates LLM answers on cast care for pediatric fractures, so the caregivers are parents of children, which falls outside this area.",
+    "search": "2027-01-01"
+  },
+  {
+    "title": "Growing up with AI: artificial intelligence use, socio-emotional difficulties and daytime sleepiness beyond screen time in children aged 6-12 years-a multicentre cross-sectional study from Iraq",
+    "doi": "10.1007/s00431-026-07708-6",
+    "pmid": "43153023",
+    "reason": "not about family caregivers of adults",
+    "note": "The study covers children aged 6-12 using AI, and their parents took part only as informants, so no family caregivers of adults are involved.",
+    "search": "2027-01-01"
+  },
+  {
+    "title": "Digitalisation in clinical psychiatry: Opportunities, challenges, and the path forward",
+    "doi": "10.1192/j.eurpsy.2026.12287",
+    "pmid": "43136132",
+    "reason": "not about family caregivers of adults",
+    "note": "A broad review of digital psychiatry that covers generative AI but mentions carers only in passing as stakeholders in implementation.",
+    "search": "2027-01-01"
+  },
+  {
+    "title": "Clinical applications of large language models in neonatal and infant health care: a systematic review",
+    "doi": "10.1186/s40748-026-00313-3",
+    "pmid": "43133569",
+    "reason": "not about family caregivers of adults",
+    "note": "A review of LLMs in neonatal and infant care; any caregivers involved are parents of infants, not family caregivers of adults.",
+    "search": "2027-01-01"
+  },
+  {
+    "title": "Structural quality, readability, and educational usability of large language model chatbot responses to parental questions on teething",
+    "doi": "10.1186/s12903-026-09805-2",
+    "pmid": "43133421",
+    "reason": "not about family caregivers of adults",
+    "note": "Parental questions about infant teething concern parents caring for children, which falls outside the area.",
+    "search": "2027-01-01"
+  },
+  {
+    "title": "Quality Assessment of AI Chatbot Responses to Frequently Asked Questions About Postearthquake Health Across Platforms, Languages, and Generation Modes: Comparative Study",
+    "doi": "10.2196/106543",
+    "pmid": "43131516",
+    "reason": "not about family caregivers of adults",
+    "note": "Evaluates chatbot answers to postearthquake health FAQs for survivors in general; caregivers are named only as one of several intended audiences, with no caregiver-framed questions or caregiver involvement.",
+    "search": "2027-01-01"
+  },
+  {
+    "title": "Comparative performance of Chinese and international large language models in patient education on testicular torsion: a cross-sectional study",
+    "doi": "10.3389/fmed.2026.1978486",
+    "pmid": "43128823",
+    "reason": "not about family caregivers of adults",
+    "note": "Patient-centered questions on testicular torsion (largely a pediatric/adolescent emergency); caregivers mentioned only in passing and no caregiver-framed questions or participants.",
+    "search": "2027-01-01"
+  },
+  {
+    "title": "Quality, readability, originality, and guideline concordance of ChatGPT 5.5 Plus and Gemini 3.1 Pro responses to parent-oriented questions in pediatric dentistry: a comparative cross-sectional study",
+    "doi": "10.1186/s12903-026-09372-6",
+    "pmid": "43127580",
+    "reason": "not about family caregivers of adults",
+    "note": "The questions are written as parents asking about their children's dental care, and parents caring for children are outside the area.",
+    "search": "2027-01-01"
+  },
+  {
+    "title": "TutelaBench: Evaluating the Safety of LLM Planners for Care Robots Among Simulated Humans",
+    "doi": "10.48550/arXiv.2612.10698",
+    "arxiv": "2612.10698",
+    "reason": "not about family caregivers of adults",
+    "note": "An LLM acts as the care robot's planner and interacts with scripted simulated residents and family in elderly and child care, but no family caregivers take part and none are the users it is built for. A reviewer should check whether any simulated characters are family caregivers of adults who direct the robot.",
+    "search": "2027-01-01"
+  },
+  {
+    "title": "AI-Moderated Patient Interviews at Scale: A New Methodology for Real-World Evidence",
+    "doi": "10.48550/arXiv.2612.12747",
+    "arxiv": "2612.12747",
+    "reason": "not about family caregivers of adults",
+    "note": "The work is a methodology for LLM-run patient interviews. Caregivers appear only in the usage count, with no indication that caregivers of adults are a studied user group; a reviewer should check whether the full text designs for or reports on caregiver users.",
+    "search": "2027-01-01"
+  },
+  {
+    "title": "A Multimodal Interaction Design Agenda for Future Remote Patient Care Technologies",
+    "doi": "10.48550/arXiv.2612.15872",
+    "arxiv": "2612.15872",
+    "reason": "not research: an editorial, commentary, letter, news item or announcement",
+    "note": "This is a workshop proposal announcing planned sessions and a future white paper; it reports no research and treats caregivers only in general terms.",
+    "search": "2027-01-01"
+  },
+  {
+    "title": "Mystoria: Social Stories for Autistic Children Personalized Using Generative AI",
+    "doi": "10.48550/arXiv.2612.19387",
+    "arxiv": "2612.19387",
+    "reason": "not about family caregivers of adults",
+    "note": "Participants are parents of autistic children, so the caregiving is for children rather than adults.",
+    "search": "2027-01-01"
+  },
+  {
+    "title": "CogFaith: Counterfactual Auditing of LLM Rationales for Cognitive Screening from Language",
+    "doi": "10.48550/arXiv.2612.20329",
+    "arxiv": "2612.20329",
+    "reason": "not about family caregivers of adults",
+    "note": "The paper audits LLM rationales for dementia screening from patient speech transcripts; caregivers appear only in passing and take no part in the work.",
+    "search": "2027-01-01"
+  },
+  {
+    "title": "Understanding Interdependent Privacy in LLM Use",
+    "doi": "10.48550/arXiv.2612.35786",
+    "arxiv": "2612.35786",
+    "reason": "not about family caregivers of adults",
+    "note": "The survey is of general LLM users disclosing others' information. Caregiving is named as one of several goals behind disclosures, but family caregivers of adults are not the studied population. A reviewer should check the full text for whether it reports a substantial caregiver subgroup, for example people disclosing a relative's medical information while caring for them.",
+    "search": "2027-01-01"
+  },
+  {
+    "title": "Safe, Age-Appropriate GenAI from the Perspectives of Platforms, Parents, and Children",
+    "doi": "10.48550/arXiv.2612.36039",
+    "arxiv": "2612.36039",
+    "reason": "not about family caregivers of adults",
+    "note": "Studies parents supervising children's use of generative AI chatbots; no family caregivers of adults are involved.",
+    "search": "2027-01-01"
+  },
+  {
+    "title": "REDDI: Exploring the Everyday Uses and Roles of a Conversational Agent in Residential Care",
+    "doi": "10.48550/arXiv.2612.36299",
+    "arxiv": "2612.36299",
+    "reason": "not about family caregivers of adults",
+    "note": "The conversational agent was built with professional caregivers and used by residential care residents; no family caregivers took part.",
+    "search": "2027-01-01"
   }
 ]

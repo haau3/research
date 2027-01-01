@@ -93,7 +93,7 @@
           "major": false
         }
       ],
-      "checked": "2026-12-02",
+      "checked": "2027-01-01",
       "found": "search 2026-11-27",
       "drafted-by": "claude-opus-5-5",
       "approved": "2026-11-27",
@@ -232,7 +232,7 @@
           "major": false
         }
       ],
-      "checked": "2026-12-02",
+      "checked": "2027-01-01",
       "found": "search 2026-11-27",
       "drafted-by": "claude-opus-5-5",
       "approved": "2026-11-27",
@@ -305,7 +305,7 @@
       },
       "read": "full",
       "headings": [],
-      "checked": "2026-12-02",
+      "checked": "2027-01-01",
       "found": "search 2026-11-27",
       "drafted-by": "claude-opus-5-5",
       "approved": "2026-11-27",
@@ -438,7 +438,7 @@
           "major": false
         }
       ],
-      "checked": "2026-12-02",
+      "checked": "2027-01-01",
       "found": "search 2026-11-27",
       "drafted-by": "claude-opus-5-5",
       "approved": "2026-11-27",
@@ -559,11 +559,85 @@
           "major": false
         }
       ],
-      "checked": "2026-12-02",
+      "checked": "2027-01-01",
       "found": "search 2026-11-27",
       "drafted-by": "claude-opus-5-5",
       "approved": "2026-11-27",
       "approved-summary": "sha256:8809455ee6a70b9c539e75a779f09609b81b13ce627e984ca14d5d11887f0e17"
+    }
+  },
+  {
+    "type": "article-journal",
+    "title": "AI-Powered Support for Mild Cognitive Impairment and Dementia: Scoping Review",
+    "author": [
+      {
+        "family": "Alqadri",
+        "given": "Asmaa"
+      },
+      {
+        "family": "Beaton",
+        "given": "Fiona"
+      },
+      {
+        "family": "Moshfeghi",
+        "given": "Yashar"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          8
+        ]
+      ]
+    },
+    "container-title": "JMIR aging",
+    "container-title-short": "JMIR Aging",
+    "volume": "9",
+    "page": "e94726",
+    "DOI": "10.2196/94726",
+    "PMID": "43159118",
+    "PMCID": "PMC13856703",
+    "ISSN": "2561-7605",
+    "id": "alqadri2026ai",
+    "custom": {
+      "summary": "The authors report that AI tools built for family caregivers of people with dementia remain scarce. Across 117 included studies (107 primary, 10 reviews) from six databases, most systems treated the person with dementia or mild cognitive impairment (thinking problems short of dementia) as the user. Primary studies were split across memory and thinking support (30%), physical safety such as fall detection and location tracking (28%), and emotional or behavioral support (19%), with caregiver-directed tools making up the rest. Most systems were prototypes with short or simulated testing, and chatbots built on large language models were few and early. The authors note their search omitted caregiver terms, so caregiver tools may be undercounted.",
+      "themes": [
+        "caregiving-and-ai",
+        "dementia-caregiving"
+      ],
+      "evidence": "scoping review",
+      "studied": "published studies of AI applications supporting people with mild cognitive impairment or dementia and their caregivers",
+      "peer-reviewed": true,
+      "read": "full",
+      "headings": [
+        {
+          "id": "D006801",
+          "name": "Humans",
+          "major": false
+        },
+        {
+          "id": "D001185",
+          "name": "Artificial Intelligence",
+          "major": true
+        },
+        {
+          "id": "D060825",
+          "name": "Cognitive Dysfunction",
+          "major": true
+        },
+        {
+          "id": "D003704",
+          "name": "Dementia",
+          "major": true
+        }
+      ],
+      "checked": "2027-01-01",
+      "found": "search 2027-01-01",
+      "drafted-by": "claude-opus-5-5",
+      "review-note": "Borderline: Scoping review of AI for MCI/dementia that explicitly covers informal caregivers and caregiver-focused AI, with companionship and generative AI applications; a reviewer should check whether conversational AI for family caregivers is substantial in the full text or whether the review centres on non-conversational monitoring and fall detection. Scope is close to the line: most AI covered is non-conversational (sensors, prediction models), and conversational and family-caregiver work is a small part. Sample left at 0 per review convention, though 117 studies were included; screening was done by a single reviewer.",
+      "draft": true
     }
   },
   {
@@ -617,11 +691,58 @@
       },
       "read": "full",
       "headings": [],
-      "checked": "2026-12-02",
+      "checked": "2027-01-01",
       "found": "search 2026-11-27",
       "drafted-by": "claude-opus-5-5",
       "approved": "2026-11-27",
       "approved-summary": "sha256:9d28c4490d04c3fad9a7c6526f1df47bdbe5ef36cc273197bb1e350439ee701a"
+    }
+  },
+  {
+    "type": "article-journal",
+    "title": "Comparing Large Language Models as Sources of Caregiver Information About Intellectual Disability",
+    "author": [
+      {
+        "family": "Balikci",
+        "given": "Serife"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          29
+        ]
+      ]
+    },
+    "container-title": "Journal of intellectual disability research : JIDR",
+    "container-title-short": "J Intellect Disabil Res",
+    "page": "10.1111/jir.70217",
+    "DOI": "10.1111/jir.70217",
+    "PMID": "43255080",
+    "ISSN": "0964-2633",
+    "id": "balikci2026comparing",
+    "custom": {
+      "summary": "Across 220 chatbot answers, the author found no clear misinformation under the study's coding rules, and most answers were rated correct, clear and concise. Typical reading levels ran from about 10th grade to early college, and only 42.7% of answers gave a concrete next step. The study put the same 20 caregiver questions about intellectual disability, in the same order, to 11 free AI chatbots, using one ongoing conversation each. Answers were scored on accuracy, readability, actionability, framing, sources and safety. Medical framing, which treats disability mainly as a condition, was most common, and citing sources varied between chatbots.",
+      "themes": [
+        "caregiving-and-ai",
+        "health-literacy-and-plain-language"
+      ],
+      "evidence": "model evaluation",
+      "studied": "answers from 11 free AI chatbots to common caregiver questions about intellectual disability",
+      "peer-reviewed": true,
+      "sample": {
+        "n": 220,
+        "of": "responses"
+      },
+      "read": "abstract",
+      "headings": [],
+      "checked": "2027-01-01",
+      "found": "search 2027-01-01",
+      "drafted-by": "claude-opus-5-5",
+      "review-note": "Borderline: This evaluates 11 LLMs on 20 caregiver questions about intellectual disability, but the abstract does not say whether the questions concern adults or children. A reviewer should check the question set and exclude the paper if it targets parents of children. The abstract does not say whether the questions concern caring for adults or children with intellectual disability, so it may fall under the out-of-scope case of parents caring for children. The full text should be checked before approval.",
+      "draft": true
     }
   },
   {
@@ -820,7 +941,7 @@
           "major": false
         }
       ],
-      "checked": "2026-12-02",
+      "checked": "2027-01-01",
       "found": "search 2026-11-27",
       "drafted-by": "claude-opus-5-5",
       "approved": "2026-11-27",
@@ -912,7 +1033,7 @@
           "major": true
         }
       ],
-      "checked": "2026-12-02",
+      "checked": "2027-01-01",
       "found": "search 2026-11-27",
       "drafted-by": "claude-opus-5-5",
       "approved": "2026-11-27",
@@ -965,7 +1086,7 @@
       "peer-reviewed": false,
       "read": "full",
       "headings": [],
-      "checked": "2026-12-02",
+      "checked": "2027-01-01",
       "found": "search 2026-11-27",
       "drafted-by": "claude-opus-5-5",
       "approved": "2026-11-27",
@@ -1113,7 +1234,7 @@
           "major": false
         }
       ],
-      "checked": "2026-12-02",
+      "checked": "2027-01-01",
       "found": "search 2026-11-27",
       "drafted-by": "claude-opus-5-5",
       "approved": "2026-11-27",
@@ -1277,7 +1398,7 @@
           "major": true
         }
       ],
-      "checked": "2026-12-02",
+      "checked": "2027-01-01",
       "found": "search 2026-11-27",
       "drafted-by": "claude-opus-5-5",
       "approved": "2026-11-27",
@@ -1351,7 +1472,7 @@
       },
       "read": "abstract",
       "headings": [],
-      "checked": "2026-12-02",
+      "checked": "2027-01-01",
       "found": "search 2026-11-27",
       "drafted-by": "claude-opus-5-5",
       "approved": "2026-11-27",
@@ -1416,7 +1537,7 @@
       },
       "read": "full",
       "headings": [],
-      "checked": "2026-12-02",
+      "checked": "2027-01-01",
       "found": "search 2026-11-27",
       "drafted-by": "claude-opus-5-5",
       "approved": "2026-11-27",
@@ -1458,7 +1579,7 @@
       },
       "read": "full",
       "headings": [],
-      "checked": "2026-12-02",
+      "checked": "2027-01-01",
       "found": "seed",
       "drafted-by": "claude-opus-5-5",
       "approved": "2026-11-27",
@@ -1574,7 +1695,7 @@
           "major": false
         }
       ],
-      "checked": "2026-12-02",
+      "checked": "2027-01-01",
       "found": "search 2026-11-27",
       "drafted-by": "claude-opus-5-5",
       "approved": "2026-11-27",
@@ -1630,7 +1751,7 @@
       "peer-reviewed": true,
       "read": "full",
       "headings": [],
-      "checked": "2026-12-02",
+      "checked": "2027-01-01",
       "found": "search 2026-11-27",
       "drafted-by": "claude-opus-5-5",
       "approved": "2026-11-27",
@@ -1695,7 +1816,7 @@
       },
       "read": "full",
       "headings": [],
-      "checked": "2026-12-02",
+      "checked": "2027-01-01",
       "found": "search 2026-11-27",
       "drafted-by": "claude-opus-5-5",
       "approved": "2026-11-27",
@@ -1744,11 +1865,84 @@
       },
       "read": "full",
       "headings": [],
-      "checked": "2026-12-02",
+      "checked": "2027-01-01",
       "found": "search 2026-11-27",
       "drafted-by": "claude-opus-5-5",
       "approved": "2026-11-27",
       "approved-summary": "sha256:8d52dfcd32b88738e3feb313df74c48ebcdfcf8a11112dc11666234816a0f3be"
+    }
+  },
+  {
+    "type": "article-journal",
+    "title": "Usability and acceptability of an LLM-Enabled collaborative care app for home-based depression support: A multi-stakeholder mixed-methods study",
+    "author": [
+      {
+        "family": "Chen",
+        "given": "Yifan"
+      },
+      {
+        "family": "Li",
+        "given": "Yi"
+      },
+      {
+        "family": "Xiong",
+        "given": "Yawen"
+      },
+      {
+        "family": "Ji",
+        "given": "Shuzhan"
+      },
+      {
+        "family": "Ding",
+        "given": "Xuanxuan"
+      },
+      {
+        "family": "Deng",
+        "given": "Yanxin"
+      },
+      {
+        "family": "Yang",
+        "given": "Fan"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          10,
+          8
+        ]
+      ]
+    },
+    "container-title": "Digital health",
+    "container-title-short": "Digit Health",
+    "volume": "12",
+    "page": "20552076261495459",
+    "DOI": "10.1177/20552076261495459",
+    "PMID": "43217163",
+    "PMCID": "PMC13886408",
+    "ISSN": "2055-2076",
+    "id": "chen2026usability",
+    "custom": {
+      "summary": "Patients, family caregivers and clinicians all rated CloudEcho, a Chinese chatbot app built on a large language model for home depression support, above the usual average on the System Usability Scale (a 10-item ease-of-use score out of 100, where 68 is typical). Thirty people in China took part, ten per group, with patients and caregivers using the app for two weeks. Patients averaged 83, caregivers 79 and clinicians 70. In interviews, caregivers valued shared mood cues for keeping track of a relative. Clinicians raised privacy, crisis handling and accountability, and participants accepted the app best when it stayed a helper and made no claim to be a therapist.",
+      "themes": [
+        "caregiving-and-ai",
+        "coordination-and-transitions"
+      ],
+      "evidence": "mixed methods",
+      "studied": "patients with depression, family caregivers and clinical experts in China using an LLM-based care app",
+      "peer-reviewed": true,
+      "sample": {
+        "n": 30,
+        "of": "participants"
+      },
+      "read": "full",
+      "headings": [],
+      "checked": "2027-01-01",
+      "found": "search 2027-01-01",
+      "drafted-by": "claude-opus-5-5",
+      "review-note": "The paper does not say all patients were adults (mean age 41, SD 20), so a reviewer may want to confirm that the caregivers were caring for adults. Patients and caregivers were recruited separately, and only 10 of the 30 participants were caregivers.",
+      "draft": true
     }
   },
   {
@@ -1849,7 +2043,7 @@
           "major": false
         }
       ],
-      "checked": "2026-12-02",
+      "checked": "2027-01-01",
       "found": "search 2026-11-27",
       "drafted-by": "claude-opus-5-5",
       "approved": "2026-11-27",
@@ -1958,7 +2152,7 @@
           "major": false
         }
       ],
-      "checked": "2026-12-02",
+      "checked": "2027-01-01",
       "found": "search 2026-11-27",
       "drafted-by": "claude-opus-5-5",
       "approved": "2026-11-27",
@@ -2072,11 +2266,133 @@
           "major": false
         }
       ],
-      "checked": "2026-12-02",
+      "checked": "2027-01-01",
       "found": "search 2026-11-27",
       "drafted-by": "claude-opus-5-5",
       "approved": "2026-11-27",
       "approved-summary": "sha256:7914c42fcce5f649a08e764bb3bcb935f7bb0ce8ef2b41ee6bf911862a3f5b65"
+    }
+  },
+  {
+    "type": "article-journal",
+    "title": "When Parents Have Dementia and Are Far Away-A Web-Based Chatbot for Overseas Adult Children: Randomized Waitlist-Controlled Trial and Acceptability Study",
+    "author": [
+      {
+        "family": "Cheng",
+        "given": "Sheung-Tak"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          14
+        ]
+      ]
+    },
+    "container-title": "JMIR aging",
+    "container-title-short": "JMIR Aging",
+    "volume": "9",
+    "page": "e87336",
+    "DOI": "10.2196/87336",
+    "PMID": "43186185",
+    "PMCID": "PMC13869190",
+    "ISSN": "2561-7605",
+    "id": "cheng2026parents",
+    "custom": {
+      "summary": "One month of using a Japanese-language dementia chatbot raised caregiving preparedness by 0.46 points on a 0 to 4 scale, a moderate effect, in a waitlist-controlled trial of 56 Japanese adults living in China whose parents or parents-in-law in Japan had dementia. Filial anxiety, meaning worry about a parent's decline and one's own ability to care, did not change. The chatbot adapted an existing GPT-4o tool, which builds its answers from an English caregiving guidebook, to reply in Japanese. The 37 people given the chatbot used it more than weekly on average, rated its answers helpful and understandable, and felt strongly that it should be made public.",
+      "themes": [
+        "caregiving-and-ai",
+        "dementia-caregiving",
+        "language-barriers",
+        "burden-and-well-being"
+      ],
+      "evidence": "randomized trial",
+      "studied": "Japanese expatriates in China with a parent or parent-in-law living with dementia in Japan",
+      "peer-reviewed": true,
+      "sample": {
+        "n": 56,
+        "of": "adult children and children-in-law"
+      },
+      "read": "full",
+      "headings": [
+        {
+          "id": "D006801",
+          "name": "Humans",
+          "major": false
+        },
+        {
+          "id": "D003704",
+          "name": "Dementia",
+          "major": true
+        },
+        {
+          "id": "D007564",
+          "name": "Japan",
+          "major": false
+        },
+        {
+          "id": "D005260",
+          "name": "Female",
+          "major": false
+        },
+        {
+          "id": "D008297",
+          "name": "Male",
+          "major": false
+        },
+        {
+          "id": "D017028",
+          "name": "Caregivers",
+          "major": true
+        },
+        {
+          "id": "D011795",
+          "name": "Surveys and Questionnaires",
+          "major": false
+        },
+        {
+          "id": "D032721",
+          "name": "Adult Children",
+          "major": true
+        },
+        {
+          "id": "D008875",
+          "name": "Middle Aged",
+          "major": false
+        },
+        {
+          "id": "D000368",
+          "name": "Aged",
+          "major": false
+        },
+        {
+          "id": "D000328",
+          "name": "Adult",
+          "major": false
+        },
+        {
+          "id": "D010290",
+          "name": "Parents",
+          "major": true
+        },
+        {
+          "id": "D002681",
+          "name": "China",
+          "major": false
+        },
+        {
+          "id": "D020407",
+          "name": "Internet",
+          "major": false
+        }
+      ],
+      "checked": "2027-01-01",
+      "found": "search 2027-01-01",
+      "drafted-by": "claude-opus-5-5",
+      "review-note": "Borderline: Participants are overseas adult children of parents with dementia who are not providing direct care; included as family of adults with dementia using a GPT-4o caregiver chatbot, but a reviewer should confirm that noncaregiving relatives count as family caregivers. Participants were mostly distant family members not giving hands-on care, so a reviewer should confirm they fit the library's definition of family caregivers. The preparedness scale was modified for this study, with two items replaced.",
+      "draft": true
     }
   },
   {
@@ -2166,7 +2482,7 @@
           "major": false
         }
       ],
-      "checked": "2026-12-02",
+      "checked": "2027-01-01",
       "found": "search 2026-11-27",
       "drafted-by": "claude-opus-5-5",
       "approved": "2026-11-27",
@@ -2216,7 +2532,7 @@
       "peer-reviewed": true,
       "read": "full",
       "headings": [],
-      "checked": "2026-12-02",
+      "checked": "2027-01-01",
       "found": "search 2026-11-27",
       "drafted-by": "claude-opus-5-5",
       "approved": "2026-11-27",
@@ -2328,7 +2644,7 @@
       },
       "read": "full",
       "headings": [],
-      "checked": "2026-12-02",
+      "checked": "2027-01-01",
       "found": "search 2026-11-27",
       "drafted-by": "claude-opus-5-5",
       "approved": "2026-11-27",
@@ -2449,7 +2765,7 @@
           "major": false
         }
       ],
-      "checked": "2026-12-02",
+      "checked": "2027-01-01",
       "found": "search 2026-11-27",
       "drafted-by": "claude-opus-5-5",
       "approved": "2026-11-27",
@@ -2532,7 +2848,7 @@
           "major": true
         }
       ],
-      "checked": "2026-12-02",
+      "checked": "2027-01-01",
       "found": "search 2026-11-27",
       "drafted-by": "claude-opus-5-5",
       "approved": "2026-11-27",
@@ -2653,7 +2969,7 @@
           "major": false
         }
       ],
-      "checked": "2026-12-02",
+      "checked": "2027-01-01",
       "found": "search 2026-11-27",
       "drafted-by": "claude-opus-5-5",
       "approved": "2026-11-27",
@@ -2822,11 +3138,76 @@
           "major": false
         }
       ],
-      "checked": "2026-12-02",
+      "checked": "2027-01-01",
       "found": "search 2026-11-27",
       "drafted-by": "claude-opus-5-5",
       "approved": "2026-11-27",
       "approved-summary": "sha256:1c5b74271b63ff0358da91f8bdb99be524dd7a7d0175ddf04af3027fe4003a3d"
+    }
+  },
+  {
+    "type": "article-journal",
+    "title": "Exploring the experiences of using ChatGPT for mental health support among informal caregivers of older adults with Parkinson's disease",
+    "author": [
+      {
+        "family": "Elzeky",
+        "given": "Mohamed E H"
+      },
+      {
+        "family": "Mahmoud",
+        "given": "Asmaa A M"
+      },
+      {
+        "family": "Alanazi",
+        "given": "Sulaiman"
+      },
+      {
+        "family": "Alsadaan",
+        "given": "Nourah"
+      },
+      {
+        "family": "Shahine",
+        "given": "Noha F M"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          22
+        ]
+      ]
+    },
+    "container-title": "Geriatric nursing (New York, N.Y.)",
+    "container-title-short": "Geriatr Nurs",
+    "volume": "76",
+    "page": "104532",
+    "DOI": "10.1016/j.gerinurse.2026.104532",
+    "PMID": "43227854",
+    "ISSN": "0197-4572",
+    "id": "elzeky2026exploring",
+    "custom": {
+      "summary": "Family caregivers interviewed in Egypt described ChatGPT as a patient, always-available outlet for venting and for finding ways to cope. They also worried that it misread their local dialect, gave generic advice, might not keep their details private and did not always fit their culture. The authors interviewed 23 unpaid caregivers of older adults with Parkinson's disease, recruited at a movement disorders clinic at Mansoura University Hospital, and grouped their accounts into five themes, including building it into daily care routines. They conclude ChatGPT could be an extra source of emotional support if it is adapted to local culture and used under nurses' guidance.",
+      "themes": [
+        "caregiving-and-ai",
+        "burden-and-well-being",
+        "older-adults"
+      ],
+      "evidence": "qualitative study",
+      "studied": "informal caregivers of older adults with Parkinson's disease at an Egyptian hospital clinic",
+      "peer-reviewed": true,
+      "sample": {
+        "n": 23,
+        "of": "caregivers"
+      },
+      "read": "abstract",
+      "headings": [],
+      "checked": "2027-01-01",
+      "found": "search 2027-01-01",
+      "drafted-by": "claude-opus-5-5",
+      "review-note": "Drafted from the abstract only; the abstract does not say whether all caregivers were unpaid family members or what language they used with ChatGPT. The dialect concerns might justify adding language-barriers if the full text shows them to be central.",
+      "draft": true
     }
   },
   {
@@ -2931,7 +3312,7 @@
       },
       "read": "full",
       "headings": [],
-      "checked": "2026-12-02",
+      "checked": "2027-01-01",
       "found": "search 2026-11-27",
       "drafted-by": "claude-opus-5-5",
       "approved": "2026-11-27",
@@ -2985,7 +3366,7 @@
       },
       "read": "full",
       "headings": [],
-      "checked": "2026-12-02",
+      "checked": "2027-01-01",
       "found": "search 2026-11-27",
       "drafted-by": "claude-opus-5-5",
       "approved": "2026-11-27",
@@ -3064,7 +3445,7 @@
       },
       "read": "full",
       "headings": [],
-      "checked": "2026-12-02",
+      "checked": "2027-01-01",
       "found": "search 2026-11-27",
       "drafted-by": "claude-opus-5-5",
       "approved": "2026-11-27",
@@ -3209,7 +3590,7 @@
           "major": true
         }
       ],
-      "checked": "2026-12-02",
+      "checked": "2027-01-01",
       "found": "search 2026-11-27",
       "drafted-by": "claude-opus-5-5",
       "approved": "2026-11-27",
@@ -3270,7 +3651,7 @@
       },
       "read": "full",
       "headings": [],
-      "checked": "2026-12-02",
+      "checked": "2027-01-01",
       "found": "search 2026-11-27",
       "drafted-by": "claude-opus-5-5",
       "approved": "2026-11-27",
@@ -3347,7 +3728,7 @@
       },
       "read": "full",
       "headings": [],
-      "checked": "2026-12-02",
+      "checked": "2027-01-01",
       "found": "search 2026-11-27",
       "drafted-by": "claude-opus-5-5",
       "approved": "2026-11-27",
@@ -3482,7 +3863,7 @@
           "major": false
         }
       ],
-      "checked": "2026-12-02",
+      "checked": "2027-01-01",
       "found": "search 2026-11-27",
       "drafted-by": "claude-opus-5-5",
       "approved": "2026-11-27",
@@ -3560,7 +3941,7 @@
       },
       "read": "full",
       "headings": [],
-      "checked": "2026-12-02",
+      "checked": "2027-01-01",
       "found": "search 2026-11-27",
       "drafted-by": "claude-opus-5-5",
       "approved": "2026-11-27",
@@ -3646,7 +4027,7 @@
       },
       "read": "full",
       "headings": [],
-      "checked": "2026-12-02",
+      "checked": "2027-01-01",
       "found": "search 2026-11-27",
       "drafted-by": "claude-opus-5-5",
       "approved": "2026-11-27",
@@ -3720,7 +4101,7 @@
       },
       "read": "full",
       "headings": [],
-      "checked": "2026-12-02",
+      "checked": "2027-01-01",
       "found": "search 2026-11-27",
       "drafted-by": "claude-opus-5-5",
       "approved": "2026-11-27",
@@ -3877,7 +4258,7 @@
           "major": false
         }
       ],
-      "checked": "2026-12-02",
+      "checked": "2027-01-01",
       "found": "search 2026-11-27",
       "drafted-by": "claude-opus-5-5",
       "approved": "2026-11-27",
@@ -3934,7 +4315,7 @@
       "peer-reviewed": true,
       "read": "full",
       "headings": [],
-      "checked": "2026-12-02",
+      "checked": "2027-01-01",
       "found": "search 2026-11-27",
       "drafted-by": "claude-opus-5-5",
       "approved": "2026-11-27",
@@ -4033,7 +4414,7 @@
       },
       "read": "abstract",
       "headings": [],
-      "checked": "2026-12-02",
+      "checked": "2027-01-01",
       "found": "search 2026-11-27",
       "drafted-by": "claude-opus-5-5",
       "approved": "2026-11-27",
@@ -4104,7 +4485,7 @@
       },
       "read": "full",
       "headings": [],
-      "checked": "2026-12-02",
+      "checked": "2027-01-01",
       "found": "search 2026-11-27",
       "drafted-by": "claude-opus-5-5",
       "approved": "2026-11-27",
@@ -4149,7 +4530,7 @@
       },
       "read": "full",
       "headings": [],
-      "checked": "2026-12-02",
+      "checked": "2027-01-01",
       "found": "search 2026-11-27",
       "drafted-by": "claude-opus-5-5",
       "approved": "2026-11-27",
@@ -4256,7 +4637,7 @@
           "major": false
         }
       ],
-      "checked": "2026-12-02",
+      "checked": "2027-01-01",
       "found": "search 2026-11-27",
       "drafted-by": "claude-opus-5-5",
       "approved": "2026-11-27",
@@ -4327,7 +4708,7 @@
       },
       "read": "full",
       "headings": [],
-      "checked": "2026-12-02",
+      "checked": "2027-01-01",
       "found": "search 2026-11-27",
       "drafted-by": "claude-opus-5-5",
       "approved": "2026-11-27",
@@ -4469,7 +4850,7 @@
           "major": false
         }
       ],
-      "checked": "2026-12-02",
+      "checked": "2027-01-01",
       "found": "search 2026-11-27",
       "drafted-by": "claude-opus-5-5",
       "approved": "2026-11-27",
@@ -4543,7 +4924,7 @@
           "major": true
         }
       ],
-      "checked": "2026-12-02",
+      "checked": "2027-01-01",
       "found": "search 2026-11-27",
       "drafted-by": "claude-opus-5-5",
       "approved": "2026-11-27",
@@ -4681,7 +5062,7 @@
           "major": false
         }
       ],
-      "checked": "2026-12-02",
+      "checked": "2027-01-01",
       "found": "search 2026-11-27",
       "drafted-by": "claude-opus-5-5",
       "approved": "2026-11-27",
@@ -4779,11 +5160,72 @@
           "major": false
         }
       ],
-      "checked": "2026-12-02",
+      "checked": "2027-01-01",
       "found": "search 2026-11-27",
       "drafted-by": "claude-opus-5-5",
       "approved": "2026-11-27",
       "approved-summary": "sha256:1d6c8522a7b7a33259902d0cdee27063dbe0add2df77ffc5e0f7f46250b8c0d0"
+    }
+  },
+  {
+    "type": "article",
+    "title": "Talking to Your Home's Data: Label-Free Question Answering over Ambient Sensor Data with HomeAsk",
+    "author": [
+      {
+        "family": "Karpekov",
+        "given": "Alexander"
+      },
+      {
+        "family": "Dhekane",
+        "given": "Sourish Gunesh"
+      },
+      {
+        "family": "Yang",
+        "given": "Mengyu"
+      },
+      {
+        "family": "Chernova",
+        "given": "Sonia"
+      },
+      {
+        "family": "Plötz",
+        "given": "Thomas"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          9
+        ]
+      ]
+    },
+    "DOI": "10.48550/arXiv.2612.14346",
+    "URL": "https://arxiv.org/abs/2612.14346",
+    "publisher": "arXiv",
+    "number": "2612.14346",
+    "id": "karpekov2026talking",
+    "custom": {
+      "summary": "The authors report that HomeAsk reached a correct result for 76% of 87 question-and-home pairs. A correct result was either an answer that three independent raters judged supported by the data, or a refusal the raters agreed with. HomeAsk uses a large language model to turn a plain-language question, such as whether a parent's routine has shifted, into searches over months of unlabeled motion and door sensor readings. It then reports measured results or explains what the sensors cannot observe. The 29 test questions came from interviews with three family caregivers living away from an aging relative. Each question was run on recordings from three public smart homes. Most errors came from judging whether a home's sensors could answer a question, usually by declining questions that raters thought were partly answerable.",
+      "themes": [
+        "caregiving-and-ai",
+        "aging-in-place"
+      ],
+      "evidence": "system design and testing",
+      "studied": "questions from three remote family caregivers, run on sensor recordings from three smart homes",
+      "peer-reviewed": false,
+      "sample": {
+        "n": 29,
+        "of": "caregiver questions"
+      },
+      "read": "full",
+      "headings": [],
+      "checked": "2027-01-01",
+      "found": "search 2027-01-01",
+      "drafted-by": "claude-opus-5-5",
+      "review-note": "Borderline: An LLM system answers natural-language questions about ambient sensor data, and its test questions were gathered from caregiver interviews. A reviewer should check whether those caregivers are unpaid family caregivers of adults rather than paid staff, and whether the system's sensor focus places it outside conversational AI. Close to the line on scope: the language model answers questions about home sensor data, and caregivers only supplied questions without using the system, so confirm this counts as conversing AI. The rated evaluation covers 87 question-and-home pairs (29 questions across 3 homes).",
+      "draft": true
     }
   },
   {
@@ -4845,7 +5287,7 @@
       },
       "read": "full",
       "headings": [],
-      "checked": "2026-12-02",
+      "checked": "2027-01-01",
       "found": "search 2026-11-27",
       "drafted-by": "claude-opus-5-5",
       "approved": "2026-11-27",
@@ -4935,7 +5377,7 @@
           "major": false
         }
       ],
-      "checked": "2026-12-02",
+      "checked": "2027-01-01",
       "found": "search 2026-11-27",
       "drafted-by": "claude-opus-5-5",
       "approved": "2026-11-27",
@@ -5048,7 +5490,7 @@
           "major": false
         }
       ],
-      "checked": "2026-12-02",
+      "checked": "2027-01-01",
       "found": "search 2026-11-27",
       "drafted-by": "claude-opus-5-5",
       "approved": "2026-11-27",
@@ -5136,7 +5578,7 @@
       },
       "read": "full",
       "headings": [],
-      "checked": "2026-12-02",
+      "checked": "2027-01-01",
       "found": "search 2026-11-27",
       "drafted-by": "claude-opus-5-5",
       "approved": "2026-11-27",
@@ -5198,7 +5640,7 @@
       },
       "read": "full",
       "headings": [],
-      "checked": "2026-12-02",
+      "checked": "2027-01-01",
       "found": "search 2026-11-27",
       "drafted-by": "claude-opus-5-5",
       "approved": "2026-11-27",
@@ -5248,7 +5690,7 @@
       },
       "read": "full",
       "headings": [],
-      "checked": "2026-12-02",
+      "checked": "2027-01-01",
       "found": "search 2026-11-27",
       "drafted-by": "claude-opus-5-5",
       "approved": "2026-11-27",
@@ -5317,7 +5759,7 @@
       },
       "read": "full",
       "headings": [],
-      "checked": "2026-12-02",
+      "checked": "2027-01-01",
       "found": "search 2026-11-27",
       "drafted-by": "claude-opus-5-5",
       "approved": "2026-11-27",
@@ -5383,7 +5825,7 @@
       },
       "read": "full",
       "headings": [],
-      "checked": "2026-12-02",
+      "checked": "2027-01-01",
       "found": "search 2026-11-27",
       "drafted-by": "claude-opus-5-5",
       "approved": "2026-11-27",
@@ -5485,7 +5927,7 @@
           "major": false
         }
       ],
-      "checked": "2026-12-02",
+      "checked": "2027-01-01",
       "found": "search 2026-11-27",
       "drafted-by": "claude-opus-5-5",
       "approved": "2026-11-27",
@@ -5623,7 +6065,7 @@
           "major": true
         }
       ],
-      "checked": "2026-12-02",
+      "checked": "2027-01-01",
       "found": "search 2026-11-27",
       "drafted-by": "claude-opus-5-5",
       "approved": "2026-11-27",
@@ -5782,7 +6224,7 @@
           "major": false
         }
       ],
-      "checked": "2026-12-02",
+      "checked": "2027-01-01",
       "found": "search 2026-11-27",
       "drafted-by": "claude-opus-5-5",
       "approved": "2026-11-27",
@@ -5929,7 +6371,7 @@
           "major": true
         }
       ],
-      "checked": "2026-12-02",
+      "checked": "2027-01-01",
       "found": "search 2026-11-27",
       "drafted-by": "claude-opus-5-5",
       "approved": "2026-11-27",
@@ -6057,7 +6499,7 @@
           "major": false
         }
       ],
-      "checked": "2026-12-02",
+      "checked": "2027-01-01",
       "found": "search 2026-11-27",
       "drafted-by": "claude-opus-5-5",
       "approved": "2026-11-27",
@@ -6103,7 +6545,7 @@
       },
       "read": "full",
       "headings": [],
-      "checked": "2026-12-02",
+      "checked": "2027-01-01",
       "found": "seed",
       "drafted-by": "claude-opus-5-5",
       "approved": "2026-11-27",
@@ -6272,7 +6714,7 @@
           "major": false
         }
       ],
-      "checked": "2026-12-02",
+      "checked": "2027-01-01",
       "found": "search 2026-11-27",
       "drafted-by": "claude-opus-5-5",
       "approved": "2026-11-27",
@@ -6345,7 +6787,7 @@
       },
       "read": "full",
       "headings": [],
-      "checked": "2026-12-02",
+      "checked": "2027-01-01",
       "found": "search 2026-11-27",
       "drafted-by": "claude-opus-5-5",
       "approved": "2026-11-27",
@@ -6426,7 +6868,7 @@
       },
       "read": "full",
       "headings": [],
-      "checked": "2026-12-02",
+      "checked": "2027-01-01",
       "found": "search 2026-11-27",
       "drafted-by": "claude-opus-5-5",
       "approved": "2026-11-27",
@@ -6508,7 +6950,7 @@
           "major": false
         }
       ],
-      "checked": "2026-12-02",
+      "checked": "2027-01-01",
       "found": "search 2026-11-27",
       "drafted-by": "claude-opus-5-5",
       "approved": "2026-11-27",
@@ -6563,7 +7005,7 @@
       },
       "read": "full",
       "headings": [],
-      "checked": "2026-12-02",
+      "checked": "2027-01-01",
       "found": "search 2026-11-27",
       "drafted-by": "claude-opus-5-5",
       "approved": "2026-11-27",
@@ -6636,7 +7078,7 @@
       },
       "read": "full",
       "headings": [],
-      "checked": "2026-12-02",
+      "checked": "2027-01-01",
       "found": "search 2026-11-27",
       "drafted-by": "claude-opus-5-5",
       "approved": "2026-11-27",
@@ -6698,7 +7140,7 @@
       },
       "read": "full",
       "headings": [],
-      "checked": "2026-12-02",
+      "checked": "2027-01-01",
       "found": "search 2026-11-27",
       "drafted-by": "claude-opus-5-5",
       "approved": "2026-11-27",
@@ -6829,7 +7271,7 @@
           "major": false
         }
       ],
-      "checked": "2026-12-02",
+      "checked": "2027-01-01",
       "found": "search 2026-11-27",
       "drafted-by": "claude-opus-5-5",
       "approved": "2026-11-27",
@@ -6890,7 +7332,7 @@
       },
       "read": "full",
       "headings": [],
-      "checked": "2026-12-02",
+      "checked": "2027-01-01",
       "found": "search 2026-11-27",
       "drafted-by": "claude-opus-5-5",
       "approved": "2026-11-27",
@@ -7028,7 +7470,7 @@
           "major": false
         }
       ],
-      "checked": "2026-12-02",
+      "checked": "2027-01-01",
       "found": "search 2026-11-27",
       "drafted-by": "claude-opus-5-5",
       "approved": "2026-11-27",
@@ -7171,11 +7613,86 @@
           "major": true
         }
       ],
-      "checked": "2026-12-02",
+      "checked": "2027-01-01",
       "found": "search 2026-11-27",
       "drafted-by": "claude-opus-5-5",
       "approved": "2026-11-27",
       "approved-summary": "sha256:f4a75373bcbd98fd4400c76ddc8c831e98a2be3534c6a1b3ef908e76396555d8"
+    }
+  },
+  {
+    "type": "article",
+    "title": "DemenCare: Caregiver-Centric Metrics and Pilot Evaluation for Informal Dementia Caregiver Support",
+    "author": [
+      {
+        "family": "Morris",
+        "given": "Tyler"
+      },
+      {
+        "family": "Whitworth",
+        "given": "Carter"
+      },
+      {
+        "family": "Martindale-Adams",
+        "given": "Jennifer"
+      },
+      {
+        "family": "Nichols",
+        "given": "Linda O."
+      },
+      {
+        "family": "Bowland",
+        "given": "Sharon"
+      },
+      {
+        "family": "Feng",
+        "given": "Yunhe"
+      },
+      {
+        "family": "Zhao",
+        "given": "Xiaopeng"
+      },
+      {
+        "family": "Zhou",
+        "given": "Wenjun"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          24
+        ]
+      ]
+    },
+    "DOI": "10.48550/arXiv.2612.41344",
+    "URL": "https://arxiv.org/abs/2612.41344",
+    "publisher": "arXiv",
+    "number": "2612.41344",
+    "id": "morris2026demencare",
+    "custom": {
+      "summary": "Across two small rating studies, AI answers to dementia caregivers' forum questions scored higher than peer-written forum replies on most of ten caregiver-focused measures. Grounding the model in a caregiver handbook improved reading level without raising empathy or crisis redirection. The authors built DemenCare, a rubric covering safety, actionability, empathy, clarity and grounding, and had five team members score 45 answers to 25 forum questions. Answers came from forum peers, GPT-4o-mini alone, and GPT-4o-mini drawing on the REACH Caregiver Notebook (retrieval-augmented generation, where the model looks up passages before answering). Agreement between raters was low (ICC 0.22), and the authors present the results as exploratory.",
+      "themes": [
+        "caregiving-and-ai",
+        "dementia-caregiving",
+        "health-literacy-and-plain-language",
+        "surveys-datasets-and-measures"
+      ],
+      "evidence": "model evaluation",
+      "studied": "peer-written and AI-generated answers to dementia caregiver questions from online forums",
+      "peer-reviewed": false,
+      "sample": {
+        "n": 45,
+        "of": "answers"
+      },
+      "read": "full",
+      "headings": [],
+      "checked": "2027-01-01",
+      "found": "search 2027-01-01",
+      "drafted-by": "claude-opus-5-5",
+      "review-note": "All five raters were authors, and no independent caregivers rated answers, though the three dementia-experienced raters are former dementia caregivers. Evidence could arguably be 'benchmark', since the authors release a rated dataset but call it a pilot rather than a full benchmark.",
+      "draft": true
     }
   },
   {
@@ -7245,7 +7762,7 @@
       },
       "read": "full",
       "headings": [],
-      "checked": "2026-12-02",
+      "checked": "2027-01-01",
       "found": "search 2026-11-27",
       "drafted-by": "claude-opus-5-5",
       "approved": "2026-11-27",
@@ -7382,7 +7899,7 @@
           "major": false
         }
       ],
-      "checked": "2026-12-02",
+      "checked": "2027-01-01",
       "found": "search 2026-11-27",
       "drafted-by": "claude-opus-5-5",
       "approved": "2026-11-27",
@@ -7439,7 +7956,7 @@
       },
       "read": "full",
       "headings": [],
-      "checked": "2026-12-02",
+      "checked": "2027-01-01",
       "found": "search 2026-11-27",
       "drafted-by": "claude-opus-5-5",
       "approved": "2026-11-27",
@@ -7536,7 +8053,7 @@
       },
       "read": "full",
       "headings": [],
-      "checked": "2026-12-02",
+      "checked": "2027-01-01",
       "found": "search 2026-11-27",
       "drafted-by": "claude-opus-5-5",
       "approved": "2026-11-27",
@@ -7605,7 +8122,7 @@
       },
       "read": "full",
       "headings": [],
-      "checked": "2026-12-02",
+      "checked": "2027-01-01",
       "found": "search 2026-11-27",
       "drafted-by": "claude-opus-5-5",
       "approved": "2026-11-27",
@@ -7683,7 +8200,7 @@
       "peer-reviewed": true,
       "read": "full",
       "headings": [],
-      "checked": "2026-12-02",
+      "checked": "2027-01-01",
       "found": "search 2026-11-27",
       "drafted-by": "claude-opus-5-5",
       "approved": "2026-11-27",
@@ -7760,7 +8277,7 @@
       },
       "read": "full",
       "headings": [],
-      "checked": "2026-12-02",
+      "checked": "2027-01-01",
       "found": "search 2026-11-27",
       "drafted-by": "claude-opus-5-5",
       "approved": "2026-11-27",
@@ -7897,7 +8414,7 @@
           "major": true
         }
       ],
-      "checked": "2026-12-02",
+      "checked": "2027-01-01",
       "found": "search 2026-11-27",
       "drafted-by": "claude-opus-5-5",
       "approved": "2026-11-27",
@@ -8012,7 +8529,7 @@
           "major": false
         }
       ],
-      "checked": "2026-12-02",
+      "checked": "2027-01-01",
       "found": "search 2026-11-27",
       "drafted-by": "claude-opus-5-5",
       "approved": "2026-11-27",
@@ -8120,7 +8637,7 @@
           "major": true
         }
       ],
-      "checked": "2026-12-02",
+      "checked": "2027-01-01",
       "found": "search 2026-11-27",
       "drafted-by": "claude-opus-5-5",
       "approved": "2026-11-27",
@@ -8183,7 +8700,7 @@
       },
       "read": "full",
       "headings": [],
-      "checked": "2026-12-02",
+      "checked": "2027-01-01",
       "found": "search 2026-11-27",
       "drafted-by": "claude-opus-5-5",
       "approved": "2026-11-27",
@@ -8241,7 +8758,7 @@
       },
       "read": "full",
       "headings": [],
-      "checked": "2026-12-02",
+      "checked": "2027-01-01",
       "found": "search 2026-12-02",
       "drafted-by": "claude-opus-5-5",
       "approved": "2026-12-02",
@@ -8319,7 +8836,7 @@
           "major": false
         }
       ],
-      "checked": "2026-12-02",
+      "checked": "2027-01-01",
       "found": "search 2026-11-27",
       "drafted-by": "claude-opus-5-5",
       "approved": "2026-11-27",
@@ -8476,11 +8993,94 @@
           "major": true
         }
       ],
-      "checked": "2026-12-02",
+      "checked": "2027-01-01",
       "found": "search 2026-11-27",
       "drafted-by": "claude-opus-5-5",
       "approved": "2026-11-27",
       "approved-summary": "sha256:51e0ba0f3e64f04bb3bec9c80e2ee3065526a62cec71fabaee0f4fa27bd25d24"
+    }
+  },
+  {
+    "type": "article-journal",
+    "title": "AI-Assisted, Culturally Inclusive Nutrition Education to Support a Whole Food, Plant-Based Dietary Pattern: A Pilot Study at a Cancer Residential Facility",
+    "author": [
+      {
+        "family": "Rhaney",
+        "given": "Laura"
+      },
+      {
+        "family": "Yedavalli",
+        "given": "Anjali"
+      },
+      {
+        "family": "Yarlagadda",
+        "given": "Shreeya"
+      },
+      {
+        "family": "Reineck",
+        "given": "Eva"
+      },
+      {
+        "family": "Morelock",
+        "given": "Kara"
+      },
+      {
+        "family": "Bauwens",
+        "given": "Maggie"
+      },
+      {
+        "family": "Yates",
+        "given": "Chrysanthe"
+      },
+      {
+        "family": "Mattson",
+        "given": "Elizabeth"
+      },
+      {
+        "family": "Barbel Johnson",
+        "given": "Kim"
+      },
+      {
+        "family": "Mussallem",
+        "given": "Dawn"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          24
+        ]
+      ]
+    },
+    "container-title": "American journal of lifestyle medicine",
+    "container-title-short": "Am J Lifestyle Med",
+    "page": "15598276261513111",
+    "DOI": "10.1177/15598276261513111",
+    "PMID": "43246470",
+    "PMCID": "PMC13911381",
+    "ISSN": "1559-8276",
+    "id": "rhaney2026ai",
+    "custom": {
+      "summary": "In a single session at an American Cancer Society lodge in Florida, 15 people (9 caregivers and 6 patients in cancer treatment) reported more openness to plant-based eating afterwards, and the authors report that caregivers' average gain was about twice that of patients. Participants heard a talk on food, culture and meals built on minimally processed plant foods. Then, with staff help, they used ChatGPT-4 to turn a dish from their own heritage into a plant-based version. Afterwards, 53% said they were much more open to using AI for nutrition tasks and 40% slightly more open. Ratings of feeling connected to others also rose, though the authors note these were single, untested survey items.",
+      "themes": [
+        "caregiving-and-ai"
+      ],
+      "evidence": "pilot or feasibility study",
+      "studied": "cancer patients and their caregivers staying at a residential cancer lodge",
+      "peer-reviewed": true,
+      "sample": {
+        "n": 15,
+        "of": "participants (9 caregivers, 6 patients)"
+      },
+      "read": "full",
+      "headings": [],
+      "checked": "2027-01-01",
+      "found": "search 2027-01-01",
+      "drafted-by": "claude-opus-5-5",
+      "review-note": "Borderline: Caregivers (9 of 15) of adult cancer patients used ChatGPT and were analysed separately, though the focus is nutrition education for all Hope Lodge residents; a reviewer should confirm the caregivers are unpaid family or friends and that their AI use is substantial enough to count. The paper does not describe who the caregivers are or confirm that they are unpaid family or friends. The AI use concerns the caregivers' own diet, with only a loose link to their caregiving role, so a reviewer should confirm the paper is in scope. A paired t-test on AI openness appears in Table 3 even though the text says those items cannot be compared, so the summary reports only the descriptive shares.",
+      "draft": true
     }
   },
   {
@@ -8542,7 +9142,7 @@
       },
       "read": "full",
       "headings": [],
-      "checked": "2026-12-02",
+      "checked": "2027-01-01",
       "found": "search 2026-11-27",
       "drafted-by": "claude-opus-5-5",
       "approved": "2026-11-27",
@@ -8611,7 +9211,7 @@
       },
       "read": "full",
       "headings": [],
-      "checked": "2026-12-02",
+      "checked": "2027-01-01",
       "found": "search 2026-11-27",
       "drafted-by": "claude-opus-5-5",
       "approved": "2026-11-27",
@@ -8765,7 +9365,7 @@
           "major": false
         }
       ],
-      "checked": "2026-12-02",
+      "checked": "2027-01-01",
       "found": "search 2026-11-27",
       "drafted-by": "claude-opus-5-5",
       "approved": "2026-11-27",
@@ -8878,7 +9478,7 @@
           "major": false
         }
       ],
-      "checked": "2026-12-02",
+      "checked": "2027-01-01",
       "found": "search 2026-11-27",
       "drafted-by": "claude-opus-5-5",
       "approved": "2026-11-27",
@@ -8932,7 +9532,7 @@
       },
       "read": "full",
       "headings": [],
-      "checked": "2026-12-02",
+      "checked": "2027-01-01",
       "found": "search 2026-11-27",
       "drafted-by": "claude-opus-5-5",
       "approved": "2026-11-27",
@@ -8987,7 +9587,7 @@
       },
       "read": "full",
       "headings": [],
-      "checked": "2026-12-02",
+      "checked": "2027-01-01",
       "found": "search 2026-11-27",
       "drafted-by": "claude-opus-5-5",
       "approved": "2026-11-27",
@@ -9049,7 +9649,7 @@
       },
       "read": "full",
       "headings": [],
-      "checked": "2026-12-02",
+      "checked": "2027-01-01",
       "found": "search 2026-11-27",
       "drafted-by": "claude-opus-5-5",
       "approved": "2026-11-27",
@@ -9110,7 +9710,7 @@
       },
       "read": "full",
       "headings": [],
-      "checked": "2026-12-02",
+      "checked": "2027-01-01",
       "found": "search 2026-11-27",
       "drafted-by": "claude-opus-5-5",
       "approved": "2026-11-27",
@@ -9163,7 +9763,7 @@
       "peer-reviewed": true,
       "read": "full",
       "headings": [],
-      "checked": "2026-12-02",
+      "checked": "2027-01-01",
       "found": "search 2026-11-27",
       "drafted-by": "claude-opus-5-5",
       "approved": "2026-11-27",
@@ -9233,7 +9833,7 @@
       },
       "read": "full",
       "headings": [],
-      "checked": "2026-12-02",
+      "checked": "2027-01-01",
       "found": "search 2026-11-27",
       "drafted-by": "claude-opus-5-5",
       "approved": "2026-11-27",
@@ -9299,7 +9899,7 @@
       },
       "read": "full",
       "headings": [],
-      "checked": "2026-12-02",
+      "checked": "2027-01-01",
       "found": "search 2026-11-27",
       "drafted-by": "claude-opus-5-5",
       "approved": "2026-11-27",
@@ -9360,7 +9960,7 @@
       },
       "read": "full",
       "headings": [],
-      "checked": "2026-12-02",
+      "checked": "2027-01-01",
       "found": "search 2026-11-27",
       "drafted-by": "claude-opus-5-5",
       "approved": "2026-11-27",
@@ -9471,7 +10071,7 @@
           "major": false
         }
       ],
-      "checked": "2026-12-02",
+      "checked": "2027-01-01",
       "found": "search 2026-11-27",
       "drafted-by": "claude-opus-5-5",
       "approved": "2026-11-27",
@@ -9524,7 +10124,7 @@
       },
       "read": "full",
       "headings": [],
-      "checked": "2026-12-02",
+      "checked": "2027-01-01",
       "found": "search 2026-11-27",
       "drafted-by": "claude-opus-5-5",
       "approved": "2026-11-27",
@@ -9676,7 +10276,7 @@
           "major": false
         }
       ],
-      "checked": "2026-12-02",
+      "checked": "2027-01-01",
       "found": "search 2026-11-27",
       "drafted-by": "claude-opus-5-5",
       "approved": "2026-11-27",
@@ -9775,7 +10375,7 @@
           "major": false
         }
       ],
-      "checked": "2026-12-02",
+      "checked": "2027-01-01",
       "found": "search 2026-11-27",
       "drafted-by": "claude-opus-5-5",
       "approved": "2026-11-27",
@@ -9891,7 +10491,7 @@
       },
       "read": "full",
       "headings": [],
-      "checked": "2026-12-02",
+      "checked": "2027-01-01",
       "found": "search 2026-11-27",
       "drafted-by": "claude-opus-5-5",
       "approved": "2026-11-27",
@@ -10073,7 +10673,7 @@
           "major": false
         }
       ],
-      "checked": "2026-12-02",
+      "checked": "2027-01-01",
       "found": "search 2026-11-27",
       "drafted-by": "claude-opus-5-5",
       "approved": "2026-11-27",
@@ -10131,7 +10731,7 @@
       },
       "read": "full",
       "headings": [],
-      "checked": "2026-12-02",
+      "checked": "2027-01-01",
       "found": "search 2026-11-27",
       "drafted-by": "claude-opus-5-5",
       "approved": "2026-11-27",
@@ -10256,7 +10856,7 @@
           "major": true
         }
       ],
-      "checked": "2026-12-02",
+      "checked": "2027-01-01",
       "found": "search 2026-11-27",
       "drafted-by": "claude-opus-5-5",
       "approved": "2026-11-27",
@@ -10326,11 +10926,129 @@
       },
       "read": "full",
       "headings": [],
-      "checked": "2026-12-02",
+      "checked": "2027-01-01",
       "found": "search 2026-11-27",
       "drafted-by": "claude-opus-5-5",
       "approved": "2026-11-27",
       "approved-summary": "sha256:b5429a80a100c45581fee1d6ca9f02a7417434b92bcba8baaab61aa045dc6e65"
+    }
+  },
+  {
+    "type": "article-journal",
+    "title": "Conversational Voice Agents for In-Home Well-Being Monitoring of People Living With Dementia: Longitudinal Observational Study",
+    "author": [
+      {
+        "family": "Wairagkar",
+        "given": "Maitreyee"
+      },
+      {
+        "family": "Raposo de Lima",
+        "given": "Maria"
+      },
+      {
+        "family": "Serban",
+        "given": "Alina-Irina"
+      },
+      {
+        "family": "Lopez",
+        "given": "Julio C Amador Diaz"
+      },
+      {
+        "family": "Harrison",
+        "given": "Matthew"
+      },
+      {
+        "family": "Daniels",
+        "given": "Sarah"
+      },
+      {
+        "family": "Nilforooshan",
+        "given": "Ramin"
+      },
+      {
+        "family": "Barnaghi",
+        "given": "Payam"
+      },
+      {
+        "family": "Vaidyanathan",
+        "given": "Ravi"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          18
+        ]
+      ]
+    },
+    "container-title": "JMIR aging",
+    "container-title-short": "JMIR Aging",
+    "volume": "9",
+    "page": "e104189",
+    "DOI": "10.2196/104189",
+    "PMID": "43211180",
+    "ISSN": "2561-7605",
+    "id": "wairagkar2026conversational",
+    "custom": {
+      "summary": "The authors report that Amazon Alexa devices running a custom daily check-in skill could track the mood of people with dementia or mild cognitive impairment at home over many months. The system ran in 15 households for between 76 and 312 days. A text classifier judged the emotional tone of short spoken answers with about 89% average accuracy, and analysis of recurring conversation topics showed different styles of use across households. In interviews, people with dementia and their caregivers described three problems: the device stopped listening too soon, it struggled with varied speech, and it often needed a caregiver to start it.",
+      "themes": [
+        "caregiving-and-ai",
+        "dementia-caregiving",
+        "older-adults",
+        "aging-in-place"
+      ],
+      "evidence": "observational study",
+      "studied": "households of people living with dementia or mild cognitive impairment using a voice agent at home",
+      "peer-reviewed": true,
+      "sample": {
+        "n": 15,
+        "of": "households"
+      },
+      "read": "abstract",
+      "headings": [
+        {
+          "id": "D006801",
+          "name": "Humans",
+          "major": false
+        },
+        {
+          "id": "D008137",
+          "name": "Longitudinal Studies",
+          "major": false
+        },
+        {
+          "id": "D005260",
+          "name": "Female",
+          "major": false
+        },
+        {
+          "id": "D003704",
+          "name": "Dementia",
+          "major": true
+        },
+        {
+          "id": "D008297",
+          "name": "Male",
+          "major": false
+        },
+        {
+          "id": "D000368",
+          "name": "Aged",
+          "major": false
+        },
+        {
+          "id": "D000369",
+          "name": "Aged, 80 and over",
+          "major": false
+        }
+      ],
+      "checked": "2027-01-01",
+      "found": "search 2027-01-01",
+      "drafted-by": "claude-opus-5-5",
+      "review-note": "Borderline: The voice agent converses with people living with dementia, and family caregivers were interviewed about its usability and had to activate it for them. Still, the system is built for the person with dementia, not the caregiver. A reviewer should check from the full text whether the caregivers were family members and how far they took part, beyond the interviews and the caregiver-mediated activation. The voice agent was built for people living with dementia, and caregivers appear only in the focus groups, the interviews and as the people who start the device, so a reviewer should confirm this meets the caregiver-involvement bar. Only the abstract was available, so the number of caregivers interviewed could not be confirmed.",
+      "draft": true
     }
   },
   {
@@ -10388,7 +11106,7 @@
       },
       "read": "full",
       "headings": [],
-      "checked": "2026-12-02",
+      "checked": "2027-01-01",
       "found": "search 2026-11-27",
       "drafted-by": "claude-opus-5-5",
       "approved": "2026-11-27",
@@ -10459,7 +11177,7 @@
       },
       "read": "full",
       "headings": [],
-      "checked": "2026-12-02",
+      "checked": "2027-01-01",
       "found": "search 2026-11-27",
       "drafted-by": "claude-opus-5-5",
       "approved": "2026-11-27",
@@ -10597,7 +11315,7 @@
           "major": false
         }
       ],
-      "checked": "2026-12-02",
+      "checked": "2027-01-01",
       "found": "search 2026-11-27",
       "drafted-by": "claude-opus-5-5",
       "approved": "2026-11-27",
@@ -10670,7 +11388,7 @@
           "major": true
         }
       ],
-      "checked": "2026-12-02",
+      "checked": "2027-01-01",
       "found": "search 2026-11-27",
       "drafted-by": "claude-opus-5-5",
       "approved": "2026-11-27",
@@ -10747,7 +11465,7 @@
       },
       "read": "full",
       "headings": [],
-      "checked": "2026-12-02",
+      "checked": "2027-01-01",
       "found": "search 2026-11-27",
       "drafted-by": "claude-opus-5-5",
       "approved": "2026-11-27",
@@ -10834,7 +11552,7 @@
       },
       "read": "full",
       "headings": [],
-      "checked": "2026-12-02",
+      "checked": "2027-01-01",
       "found": "search 2026-11-27",
       "drafted-by": "claude-opus-5-5",
       "approved": "2026-11-27",
@@ -10903,7 +11621,7 @@
       },
       "read": "full",
       "headings": [],
-      "checked": "2026-12-02",
+      "checked": "2027-01-01",
       "found": "search 2026-11-27",
       "drafted-by": "claude-opus-5-5",
       "approved": "2026-11-27",
@@ -11033,7 +11751,7 @@
           "major": false
         }
       ],
-      "checked": "2026-12-02",
+      "checked": "2027-01-01",
       "found": "search 2026-11-27",
       "drafted-by": "claude-opus-5-5",
       "approved": "2026-11-27",
@@ -11102,7 +11820,7 @@
       },
       "read": "full",
       "headings": [],
-      "checked": "2026-12-02",
+      "checked": "2027-01-01",
       "found": "search 2026-11-27",
       "drafted-by": "claude-opus-5-5",
       "approved": "2026-11-27",
@@ -11221,7 +11939,7 @@
           "major": false
         }
       ],
-      "checked": "2026-12-02",
+      "checked": "2027-01-01",
       "found": "search 2026-11-27",
       "drafted-by": "claude-opus-5-5",
       "approved": "2026-11-27",
@@ -11306,7 +12024,7 @@
       },
       "read": "full",
       "headings": [],
-      "checked": "2026-12-02",
+      "checked": "2027-01-01",
       "found": "search 2026-11-27",
       "drafted-by": "claude-opus-5-5",
       "approved": "2026-11-27",
@@ -11381,11 +12099,62 @@
       },
       "read": "full",
       "headings": [],
-      "checked": "2026-12-02",
+      "checked": "2027-01-01",
       "found": "search 2026-11-27",
       "drafted-by": "claude-opus-5-5",
       "approved": "2026-11-27",
       "approved-summary": "sha256:40d0bc25c72306ae4d6a3845c283384e1c07818fe48f684fed937ed3e440f856"
+    }
+  },
+  {
+    "type": "article-journal",
+    "title": "Experiences of Orthopedic Patients and Family Caregivers Using Large Language Models During the Perioperative Period: A Qualitative Study",
+    "author": [
+      {
+        "family": "Yalcinkaya",
+        "given": "Turgay"
+      },
+      {
+        "family": "Akyüz",
+        "given": "Alper"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          28
+        ]
+      ]
+    },
+    "container-title": "Journal of perianesthesia nursing : official journal of the American Society of PeriAnesthesia Nurses",
+    "container-title-short": "J Perianesth Nurs",
+    "page": "S1089-9472(26)00603-9",
+    "DOI": "10.1016/j.jopan.2026.11.025",
+    "PMID": "43253109",
+    "ISSN": "1089-9472",
+    "id": "yalcinkaya2026experiences",
+    "custom": {
+      "summary": "In interviews with 19 people who had used large language models (AI chatbots such as ChatGPT) for health information around orthopedic surgery, 10 patients and 9 family caregivers, the authors identified six main themes. Participants used the tools to understand what would happen before and after surgery and valued quick, easy answers. They also described answers that fell short, trust built slowly and with caution, and feelings ranging from relief to worry, and they offered ideas for improving the tools. Participants came from one university hospital clinic. The authors conclude that these tools can add to patient education and communication with clinicians but should not stand in for health professionals.",
+      "themes": [
+        "caregiving-and-ai",
+        "health-literacy-and-plain-language"
+      ],
+      "evidence": "qualitative study",
+      "studied": "orthopedic surgery patients and their family caregivers who had used a large language model for health information",
+      "peer-reviewed": true,
+      "sample": {
+        "n": 19,
+        "of": "participants (10 patients, 9 family caregivers)"
+      },
+      "read": "abstract",
+      "headings": [],
+      "checked": "2027-01-01",
+      "found": "search 2027-01-01",
+      "drafted-by": "claude-opus-5-5",
+      "review-note": "The abstract does not say whether the patients were adults or whether caregiver findings are reported separately from patient findings; check the full text to confirm scope. Health literacy theme is a judgment from the information-seeking findings.",
+      "draft": true
     }
   },
   {
@@ -11535,7 +12304,7 @@
           "major": false
         }
       ],
-      "checked": "2026-12-02",
+      "checked": "2027-01-01",
       "found": "search 2026-11-27",
       "drafted-by": "claude-opus-5-5",
       "approved": "2026-11-27",
@@ -11666,7 +12435,7 @@
           "major": false
         }
       ],
-      "checked": "2026-12-02",
+      "checked": "2027-01-01",
       "found": "search 2026-11-27",
       "drafted-by": "claude-opus-5-5",
       "approved": "2026-11-27",
@@ -11809,7 +12578,7 @@
           "major": true
         }
       ],
-      "checked": "2026-12-02",
+      "checked": "2027-01-01",
       "found": "search 2026-11-27",
       "drafted-by": "claude-opus-5-5",
       "approved": "2026-11-27",
@@ -11901,7 +12670,7 @@
           "major": false
         }
       ],
-      "checked": "2026-12-02",
+      "checked": "2027-01-01",
       "found": "search 2026-11-27",
       "drafted-by": "claude-opus-5-5",
       "approved": "2026-11-27",
@@ -11969,7 +12738,7 @@
       },
       "read": "full",
       "headings": [],
-      "checked": "2026-12-02",
+      "checked": "2027-01-01",
       "found": "search 2026-11-27",
       "drafted-by": "claude-opus-5-5",
       "approved": "2026-11-27",
@@ -12083,7 +12852,7 @@
           "major": true
         }
       ],
-      "checked": "2026-12-02",
+      "checked": "2027-01-01",
       "found": "search 2026-11-27",
       "drafted-by": "claude-opus-5-5",
       "approved": "2026-11-27",
@@ -12218,7 +12987,7 @@
           "major": false
         }
       ],
-      "checked": "2026-12-02",
+      "checked": "2027-01-01",
       "found": "search 2026-11-27",
       "drafted-by": "claude-opus-5-5",
       "approved": "2026-11-27",
@@ -12288,7 +13057,7 @@
       },
       "read": "full",
       "headings": [],
-      "checked": "2026-12-02",
+      "checked": "2027-01-01",
       "found": "search 2026-11-27",
       "drafted-by": "claude-opus-5-5",
       "approved": "2026-11-27",
@@ -12342,7 +13111,7 @@
       },
       "read": "full",
       "headings": [],
-      "checked": "2026-12-02",
+      "checked": "2027-01-01",
       "found": "search 2026-11-27",
       "drafted-by": "claude-opus-5-5",
       "approved": "2026-11-27",
@@ -12406,7 +13175,7 @@
       },
       "read": "full",
       "headings": [],
-      "checked": "2026-12-02",
+      "checked": "2027-01-01",
       "found": "search 2026-11-27",
       "drafted-by": "claude-opus-5-5",
       "approved": "2026-11-27",
@@ -12523,7 +13292,7 @@
           "major": false
         }
       ],
-      "checked": "2026-12-02",
+      "checked": "2027-01-01",
       "found": "search 2026-11-27",
       "drafted-by": "claude-opus-5-5",
       "approved": "2026-11-27",
